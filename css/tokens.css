@@ -1,0 +1,201 @@
+/* ==========================================================================
+   Mila's Little Universe — Design Tokens
+   Dreamy Pastel Universe Palette & Per-Menu Theme Variables
+   ========================================================================== */
+
+:root {
+  /* Core Pastel Palette */
+  --pink: #f6c1d5;
+  --pink-deep: #d97ca3;
+  --rose: #e9a8bc;
+  --lavender: #d7ccf8;
+  --lavender-deep: #9177d4;
+  --cream: #fff8f1;
+  --parchment: #fdf5ea;
+  --blue: #cbe7ff;
+  --blue-deep: #6ea8dc;
+  --mint: #d4f3ea;
+  --peach: #ffe2d1;
+  --gold: #e8c478;
+  --gold-deep: #c4973f;
+  --rose-gold: #e8b4a8;
+
+  /* Neutrals & Ink */
+  --ink: #362745;
+  --ink-muted: #69587a;
+  --ink-soft: #8a799b;
+  --white: #ffffff;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-hand: 'Caveat', 'Segoe Print', cursive;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.3rem, 2vw, 1.6rem);
+  --text-2xl: clamp(1.8rem, 3.2vw, 2.5rem);
+  --text-3xl: clamp(2.4rem, 5.2vw, 4.1rem);
+  --text-hero: clamp(2.9rem, 7vw, 5.5rem);
+
+  /* Radii */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 34px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-xs: 0 4px 12px rgba(72, 48, 96, 0.06);
+  --shadow-sm: 0 8px 24px rgba(72, 48, 96, 0.09);
+  --shadow-md: 0 18px 42px rgba(72, 48, 96, 0.13);
+  --shadow-lg: 0 28px 68px rgba(56, 36, 78, 0.18);
+  --shadow-glow: 0 0 28px rgba(232, 196, 120, 0.42);
+
+  /* Spacing & Layout */
+  --container-max: 1160px;
+  --nav-height: 76px;
+  --player-clearance: 116px;
+  --dock-height: 68px;
+
+  /* Transitions */
+  --ease-dreamy: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --t-fast: 200ms var(--ease-dreamy);
+  --t-base: 380ms var(--ease-dreamy);
+  --t-slow: 680ms var(--ease-dreamy);
+
+  /* Dynamic Section Theme Defaults (Welcome) */
+  --section-bg-a: #fff6f2;
+  --section-bg-b: #fce5ef;
+  --section-bg-c: #ebe4fb;
+  --section-orb-1: rgba(246, 193, 213, 0.55);
+  --section-orb-2: rgba(215, 204, 248, 0.52);
+  --section-orb-3: rgba(232, 196, 120, 0.38);
+  --section-accent: #d97ca3;
+  --section-accent-soft: rgba(246, 193, 213, 0.35);
+  --section-accent-2: #e8c478;
+  --section-ink: #362745;
+  --section-ink-muted: #675678;
+  --surface-glass: rgba(255, 252, 248, 0.72);
+  --surface-glass-strong: rgba(255, 253, 250, 0.88);
+  --surface-border: rgba(255, 255, 255, 0.76);
+  --surface-border-subtle: rgba(114, 82, 138, 0.13);
+  --is-dark: 0;
+}
+
+/* 1. Welcome — Soft Pink, Cream & Golden Stardust */
+body[data-section="welcome"] {
+  --section-bg-a: #fff7f1;
+  --section-bg-b: #fce2ee;
+  --section-bg-c: #e7e2fb;
+  --section-orb-1: rgba(246, 193, 213, 0.6);
+  --section-orb-2: rgba(215, 204, 248, 0.48);
+  --section-orb-3: rgba(232, 196, 120, 0.44);
+  --section-accent: #d4739a;
+  --section-accent-soft: rgba(246, 193, 213, 0.36);
+  --section-accent-2: #d9ad54;
+}
+
+/* 2. Memories — Vintage Cream & Dusty Rose Polaroid Wall */
+body[data-section="memories"] {
+  --section-bg-a: #fdf6ec;
+  --section-bg-b: #f7e4e4;
+  --section-bg-c: #f1e6f4;
+  --section-orb-1: rgba(233, 168, 188, 0.46);
+  --section-orb-2: rgba(255, 226, 209, 0.56);
+  --section-orb-3: rgba(215, 204, 248, 0.38);
+  --section-accent: #c46e88;
+  --section-accent-soft: rgba(233, 168, 188, 0.32);
+  --section-accent-2: #c99a56;
+  --surface-glass: rgba(255, 250, 244, 0.78);
+}
+
+/* 3. Letter — Parchment Cream, Lavender & Wax Gold */
+body[data-section="letter"] {
+  --section-bg-a: #fcf4ea;
+  --section-bg-b: #efe6fb;
+  --section-bg-c: #f8e9ef;
+  --section-orb-1: rgba(215, 204, 248, 0.54);
+  --section-orb-2: rgba(232, 196, 120, 0.34);
+  --section-orb-3: rgba(246, 193, 213, 0.35);
+  --section-accent: #8d71c7;
+  --section-accent-soft: rgba(215, 204, 248, 0.36);
+  --section-accent-2: #c99645;
+  --surface-glass: rgba(255, 251, 246, 0.8);
+}
+
+/* 4. Make a Wish — Romantic Twilight Lavender & Candlelight Gold */
+body[data-section="wish"] {
+  --section-bg-a: #2c2142;
+  --section-bg-b: #443160;
+  --section-bg-c: #5d406b;
+  --section-orb-1: rgba(232, 196, 120, 0.25);
+  --section-orb-2: rgba(215, 204, 248, 0.22);
+  --section-orb-3: rgba(246, 193, 213, 0.2);
+  --section-accent: #f3ce83;
+  --section-accent-soft: rgba(243, 206, 131, 0.2);
+  --section-accent-2: #f4b6d0;
+  --section-ink: #fff6ee;
+  --section-ink-muted: #d8c9ea;
+  --surface-glass: rgba(56, 42, 82, 0.62);
+  --surface-glass-strong: rgba(45, 33, 68, 0.86);
+  --surface-border: rgba(255, 240, 224, 0.2);
+  --surface-border-subtle: rgba(255, 240, 224, 0.14);
+  --shadow-sm: 0 10px 28px rgba(15, 8, 28, 0.3);
+  --shadow-md: 0 20px 50px rgba(15, 8, 28, 0.38);
+  --is-dark: 1;
+}
+
+/* 5. Mini Games — Playful Baby Blue, Mint Mist & Cotton Candy */
+body[data-section="games"] {
+  --section-bg-a: #eef7ff;
+  --section-bg-b: #e6f6f2;
+  --section-bg-c: #fbe7f3;
+  --section-orb-1: rgba(203, 231, 255, 0.66);
+  --section-orb-2: rgba(246, 193, 213, 0.44);
+  --section-orb-3: rgba(212, 243, 234, 0.54);
+  --section-accent: #4c8fd1;
+  --section-accent-soft: rgba(203, 231, 255, 0.5);
+  --section-accent-2: #df7ca7;
+  --surface-glass: rgba(255, 255, 255, 0.76);
+}
+
+/* 6. Wishes Wall — Soft Sky Blue & Warm Peach Notes */
+body[data-section="wishes"] {
+  --section-bg-a: #f0f8ff;
+  --section-bg-b: #fff0e6;
+  --section-bg-c: #f0e8ff;
+  --section-orb-1: rgba(203, 231, 255, 0.56);
+  --section-orb-2: rgba(255, 226, 209, 0.58);
+  --section-orb-3: rgba(215, 204, 248, 0.38);
+  --section-accent: #d27b75;
+  --section-accent-soft: rgba(255, 226, 209, 0.55);
+  --section-accent-2: #5e97cf;
+  --surface-glass: rgba(255, 253, 250, 0.78);
+}
+
+/* 7. Surprise Vault — Midnight Pastel Plum & Rose Gold Finale */
+body[data-section="surprise"] {
+  --section-bg-a: #211831;
+  --section-bg-b: #34244b;
+  --section-bg-c: #4d2f56;
+  --section-orb-1: rgba(232, 180, 168, 0.28);
+  --section-orb-2: rgba(232, 196, 120, 0.22);
+  --section-orb-3: rgba(173, 148, 232, 0.24);
+  --section-accent: #f0c2b4;
+  --section-accent-soft: rgba(240, 194, 180, 0.2);
+  --section-accent-2: #f1cb7d;
+  --section-ink: #fff6f2;
+  --section-ink-muted: #decbe5;
+  --surface-glass: rgba(46, 33, 68, 0.64);
+  --surface-glass-strong: rgba(36, 25, 55, 0.88);
+  --surface-border: rgba(255, 232, 224, 0.22);
+  --surface-border-subtle: rgba(255, 232, 224, 0.14);
+  --shadow-sm: 0 12px 30px rgba(10, 5, 20, 0.36);
+  --shadow-md: 0 24px 56px rgba(10, 5, 20, 0.44);
+  --is-dark: 1;
+}
