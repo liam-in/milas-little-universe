@@ -1,21 +1,19 @@
 /**
  * Mila's Little Universe — Galleries Configuration
  * ------------------------------------------------------------------
- * Cara menambah foto sendiri:
- * 1. Simpan foto (.jpg / .png / .webp) ke assets/photos/<nama-menu>/
- *    Contoh: assets/photos/memories/senja-bersama.jpg
- * 2. Isi properti `src` pada item yang diinginkan, atau tambahkan objek baru.
+ * Disesuaikan dengan cerita nyata:
+ * 1. "Her Little Moments"  -> foto-foto Mila (category: 'her-moments')
+ * 2. "Game Nights Together" -> screenshot momen mabar bersama (category: 'game-nights')
  *
- * Catatan: Selama `src` masih kosong (''), kartu menampilkan ilustrasi pastel
- * artistik berbasis CSS/SVG tanpa broken image icon atau error 404.
+ * Cara mengganti placeholder dengan foto/screenshot asli:
+ * 1. Simpan file gambar (.jpg / .png / .webp) ke assets/photos/<nama-menu>/
+ * 2. Isi properti `src` dengan path relatifnya, misal: 'assets/photos/memories/mila-01.jpg'
  */
 
 export const MEMORY_FILTERS = [
-  { id: 'all', label: 'All Memories' },
-  { id: 'moments', label: 'Sweet Moments' },
-  { id: 'milestones', label: 'Milestones' },
-  { id: 'favorites', label: 'Favorites' },
-  { id: 'soft', label: 'Soft Days' }
+  { id: 'all', label: 'Semua Momen' },
+  { id: 'her-moments', label: 'Her Little Moments' },
+  { id: 'game-nights', label: 'Game Nights Together' }
 ];
 
 export const GALLERIES = {
@@ -23,12 +21,12 @@ export const GALLERIES = {
     {
       id: 'wel-p1',
       src: '',
-      alt: 'Momen senyum hangat Mila di hari cerah',
-      caption: 'Your softest smile',
-      date: 'Chapter I',
-      location: 'Little Universe',
-      category: 'favorites',
-      note: 'Tambahkan foto favorit pertamamu di assets/photos/welcome/ untuk tampil di sampul utama ini.',
+      alt: 'Foto Mila yang selalu menenangkan',
+      caption: 'Senyum yang menenangkan',
+      date: 'Her Moment',
+      location: 'Lewat Layar',
+      category: 'her-moments',
+      note: 'Slot foto Mila #1 — ganti src dengan foto favorit Mila di assets/photos/welcome/.',
       tapeColor: 'rgba(246, 193, 213, 0.72)',
       fallbackPalette: 'linear-gradient(145deg, #fde2ec, #f7c7db, #f9e6c3)',
       fallbackSymbol: '🌸'
@@ -36,25 +34,25 @@ export const GALLERIES = {
     {
       id: 'wel-p2',
       src: '',
-      alt: 'Langit pastel penuh bintang untuk Mila',
-      caption: 'A sky made for you',
-      date: 'Always',
-      location: 'Starlight Lane',
-      category: 'soft',
-      note: 'Setiap momen kecil bersama Mila selalu terasa seperti sore yang tenang dan penuh cahaya.',
+      alt: 'Screenshot malam mabar bersama',
+      caption: 'Mabar malam yang seru',
+      date: 'Game Night',
+      location: 'Voice & Screen',
+      category: 'game-nights',
+      note: 'Slot screenshot mabar #1 — ganti src dengan screenshot saat main bareng di assets/photos/welcome/.',
       tapeColor: 'rgba(215, 204, 248, 0.76)',
       fallbackPalette: 'linear-gradient(145deg, #e7e0fb, #d6ecff, #fbe2ef)',
-      fallbackSymbol: '🌙'
+      fallbackSymbol: '🎮'
     },
     {
       id: 'wel-p3',
       src: '',
-      alt: 'Kue ulang tahun dan cahaya lilin hangat',
-      caption: 'Happy Birthday, Mila',
-      date: 'Today',
-      location: 'Special Day',
-      category: 'milestones',
-      note: 'Hari ini seluruh galaksi kecil ini merayakan satu hal paling indah: kehadiranmu.',
+      alt: 'Harapan ulang tahun yang hangat untuk Mila',
+      caption: 'Selamat ulang tahun, Mila',
+      date: 'Hari Ini',
+      location: "Mila's World",
+      category: 'her-moments',
+      note: 'Hari ini tentang merayakan kehadiranmu dengan penuh rasa syukur dan ketenangan.',
       tapeColor: 'rgba(232, 196, 120, 0.72)',
       fallbackPalette: 'linear-gradient(145deg, #fff1d6, #f8d4e1, #e1d6f8)',
       fallbackSymbol: '✨'
@@ -65,119 +63,106 @@ export const GALLERIES = {
     {
       id: 'mem-01',
       src: '',
-      alt: 'Kenangan kopi sore dan obrolan panjang',
-      caption: 'Coffee & endless stories',
-      date: 'Jan 2025',
-      location: 'Favorite Corner',
-      category: 'moments',
-      note: 'Ada obrolan yang terasa singkat padahal sudah berjam-jam berlalu. Isi dengan foto momen sore favorit di assets/photos/memories/.',
-      tapeColor: 'rgba(246, 193, 213, 0.7)',
-      fallbackPalette: 'linear-gradient(145deg, #f9e4d4, #f5c9d8, #f2e2fa)',
-      fallbackSymbol: '☕'
+      alt: 'Foto Mila tersenyum lembut',
+      caption: 'Walau masih lewat layar, kehadiranmu selalu terasa dekat',
+      date: 'Her Moment 01',
+      location: 'Galeri Mila',
+      category: 'her-moments',
+      note: 'Setiap kali melihat fotomu, rasanya hari yang tadinya ramai dan penat langsung ikut melambat dan tenang. (Ganti src di assets/photos/memories/)',
+      tapeColor: 'rgba(246, 193, 213, 0.74)',
+      fallbackPalette: 'linear-gradient(145deg, #fde2ec, #f5c9d8, #f2e2fa)',
+      fallbackSymbol: '🌷'
     },
     {
       id: 'mem-02',
       src: '',
-      alt: 'Foto langit senja yang cantik',
-      caption: 'Chasing pastel sunsets',
-      date: 'Mar 2025',
-      location: 'Golden Sky',
-      category: 'soft',
-      note: 'Langit merah muda dan lavender yang selalu membuatmu berhenti sebentar hanya untuk memotretnya.',
-      tapeColor: 'rgba(215, 204, 248, 0.74)',
-      fallbackPalette: 'linear-gradient(145deg, #f9d1dc, #dcd0f8, #ffdcb8)',
-      fallbackSymbol: '🌅'
+      alt: 'Screenshot momen mabar bersama di malam hari',
+      caption: 'Malam yang awalnya biasa, jadi seru karena main bareng kamu',
+      date: 'Game Night 01',
+      location: 'In-Game Lobby',
+      category: 'game-nights',
+      note: 'Bukan soal menang atau kalahnya, tapi tawa di voice dan obrolan kecil di sela-sela permainan yang bikin malam selalu ingin diulang.',
+      tapeColor: 'rgba(203, 231, 255, 0.8)',
+      fallbackPalette: 'linear-gradient(145deg, #d7ecff, #e7dffc, #fde4ef)',
+      fallbackSymbol: '🎮'
     },
     {
       id: 'mem-03',
       src: '',
-      alt: 'Pencapaian istimewa Mila',
-      caption: 'So proud of you',
-      date: 'May 2025',
-      location: 'Big Milestone',
-      category: 'milestones',
-      note: 'Di balik setiap langkah kecilmu yang tenang, ada ketangguhan yang luar biasa. Selamat untuk semua yang sudah kamu lewati.',
+      alt: 'Potret keseharian Mila yang hangat',
+      caption: 'Hal-hal kecil darimu yang selalu bikin tersenyum',
+      date: 'Her Moment 02',
+      location: 'Galeri Mila',
+      category: 'her-moments',
+      note: 'Foto sederhana milikmu selalu punya cara sendiri untuk mencerahkan suasana.',
       tapeColor: 'rgba(232, 196, 120, 0.72)',
       fallbackPalette: 'linear-gradient(145deg, #fff0cc, #f8d8c8, #e6daf9)',
-      fallbackSymbol: '🏆'
+      fallbackSymbol: '🌸'
     },
     {
       id: 'mem-04',
       src: '',
-      alt: 'Tawa lepas tanpa rencana',
-      caption: 'Unplanned giggles',
-      date: 'Jul 2025',
-      location: 'Anywhere With You',
-      category: 'favorites',
-      note: 'Tawa yang paling tulus selalu datang dari hal-hal sederhana yang tidak pernah direncanakan sebelumnya.',
-      tapeColor: 'rgba(203, 231, 255, 0.78)',
-      fallbackPalette: 'linear-gradient(145deg, #d7ecff, #fbe2ef, #fff5dc)',
-      fallbackSymbol: '🌷'
+      alt: 'Screenshot kemenangan atau momen lucu saat mabar',
+      caption: 'Tawa di voice chat saat kita hampir kalah',
+      date: 'Game Night 02',
+      location: 'Match Together',
+      category: 'game-nights',
+      note: 'Salah satu momen mabar paling lucu — panik bareng, tapi ujungnya malah ketawa paling kencang.',
+      tapeColor: 'rgba(215, 204, 248, 0.78)',
+      fallbackPalette: 'linear-gradient(145deg, #dcd3f9, #cde3fc, #f6d5e7)',
+      fallbackSymbol: '🕹️'
     },
     {
       id: 'mem-05',
       src: '',
-      alt: 'Hari santai dengan buku dan playlist lembut',
-      caption: 'Slow Sunday magic',
-      date: 'Sep 2025',
-      location: 'Cozy Home',
-      category: 'soft',
-      note: 'Menikmati ketenangan, secangkir minuman hangat, dan alunan lagu yang membuat waktu berjalan pelan.',
-      tapeColor: 'rgba(212, 243, 234, 0.8)',
+      alt: 'Foto Mila dengan suasana lembut',
+      caption: 'Tetap bersinar dengan caramu yang lembut',
+      date: 'Her Moment 03',
+      location: 'Galeri Mila',
+      category: 'her-moments',
+      note: 'Terima kasih sudah selalu menjadi dirimu yang hangat, apa adanya.',
+      tapeColor: 'rgba(212, 243, 234, 0.82)',
       fallbackPalette: 'linear-gradient(145deg, #dcf5ee, #e5dcf9, #fff2de)',
-      fallbackSymbol: '📖'
+      fallbackSymbol: '🌙'
     },
     {
       id: 'mem-06',
       src: '',
-      alt: 'Perjalanan kecil yang berkesan',
-      caption: 'Little weekend escape',
-      date: 'Nov 2025',
-      location: 'Road Trip',
-      category: 'moments',
-      note: 'Angin sepoi-sepoi, daftar lagu kesukaan, dan pemandangan baru yang ingin diulang lagi nanti.',
+      alt: 'Screenshot momen santai main game bareng',
+      caption: 'Dua layar berbeda, tapi serunya selalu sama',
+      date: 'Game Night 03',
+      location: 'Cozy Party',
+      category: 'game-nights',
+      note: 'Jarak ribuan langkah tetap bisa terasa dekat saat kita berbagi tawa di game yang sama.',
       tapeColor: 'rgba(255, 226, 209, 0.82)',
       fallbackPalette: 'linear-gradient(145deg, #ffe2cf, #f7d0df, #d9ecff)',
-      fallbackSymbol: '🧳'
+      fallbackSymbol: '✨'
     },
     {
       id: 'mem-07',
       src: '',
-      alt: 'Momen ulang tahun penuh bunga',
-      caption: 'Blooming every year',
-      date: 'Dec 2025',
-      location: 'Your Day',
-      category: 'milestones',
-      note: 'Seperti bunga yang mekar pada waktunya, kamu selalu tumbuh menjadi versi terbaik dari dirimu sendiri.',
-      tapeColor: 'rgba(246, 193, 213, 0.72)',
+      alt: 'Foto Mila untuk hari spesial ulang tahunnya',
+      caption: 'Satu harapan: suatu hari bisa bertemu langsung',
+      date: 'Her Moment 04',
+      location: 'Birthday Wish',
+      category: 'her-moments',
+      note: 'Suatu hari nanti, semoga bukan cuma lihat fotomu dari jauh, tapi benar-benar bisa menyapamu secara langsung.',
+      tapeColor: 'rgba(246, 193, 213, 0.74)',
       fallbackPalette: 'linear-gradient(145deg, #fcdbe8, #e8ddfb, #ffecc4)',
       fallbackSymbol: '💐'
     },
     {
       id: 'mem-08',
       src: '',
-      alt: 'Langit malam penuh bintang kecil',
-      caption: 'Under the same stars',
-      date: 'Always',
-      location: "Mila's Universe",
-      category: 'favorites',
-      note: 'Sejauh apa pun hari membawa kita, selalu ada ruang hangat yang menyimpan kenangan tentangmu.',
-      tapeColor: 'rgba(215, 204, 248, 0.76)',
-      fallbackPalette: 'linear-gradient(145deg, #dcd3f9, #cde3fc, #f6d5e7)',
+      alt: 'Screenshot mabar larut malam',
+      caption: 'One more round sebelum tidur',
+      date: 'Game Night 04',
+      location: 'Late Night Mabar',
+      category: 'game-nights',
+      note: 'Kalimat klasik “satu match lagi ya” yang sering berakhir jadi obrolan hangat sampai malam.',
+      tapeColor: 'rgba(203, 231, 255, 0.76)',
+      fallbackPalette: 'linear-gradient(145deg, #d7e8fb, #ece1fb, #fde4ec)',
       fallbackSymbol: '🌟'
-    },
-    {
-      id: 'mem-09',
-      src: '',
-      alt: 'Kebahagiaan kecil sehari-hari',
-      caption: 'Sweet little details',
-      date: 'Every Day',
-      location: 'My Heart',
-      category: 'moments',
-      note: 'Dari cara kamu bercerita sampai hal-hal kecil yang kamu sukai — semuanya layak dirayakan.',
-      tapeColor: 'rgba(232, 196, 120, 0.68)',
-      fallbackPalette: 'linear-gradient(145deg, #fff2d6, #f9d8e5, #ddf1ff)',
-      fallbackSymbol: '🎀'
     }
   ],
 
@@ -185,12 +170,12 @@ export const GALLERIES = {
     {
       id: 'let-01',
       src: '',
-      alt: 'Foto kenangan manis pendamping surat',
-      caption: 'Gentle beginnings',
-      date: 'Note I',
-      location: 'Letter',
-      category: 'soft',
-      note: 'Taruh foto pendamping surat di assets/photos/letter/.',
+      alt: 'Foto Mila yang penuh ketenangan',
+      caption: 'Selalu layak dijaga dengan lembut',
+      date: 'Untuk Mila',
+      location: 'Her Moment',
+      category: 'her-moments',
+      note: 'Taruh foto Mila di assets/photos/letter/ untuk mendampingi surat ini.',
       tapeColor: 'rgba(215, 204, 248, 0.75)',
       fallbackPalette: 'linear-gradient(145deg, #eee5fc, #fce4ec, #fff1d9)',
       fallbackSymbol: '💌'
@@ -198,25 +183,25 @@ export const GALLERIES = {
     {
       id: 'let-02',
       src: '',
-      alt: 'Catatan bunga kering dan kertas surat',
-      caption: 'Kept with care',
-      date: 'Note II',
-      location: 'Letter',
-      category: 'favorites',
-      note: 'Kata-kata yang ditulis dengan hati akan selalu punya rumah hangat.',
+      alt: 'Screenshot kenangan mabar hangat',
+      caption: 'Malam mabar & tawa kecil kita',
+      date: 'Game Night',
+      location: 'Voice & Chat',
+      category: 'game-nights',
+      note: 'Momen-momen sederhana yang mengingatkan betapa berharganya ketenangan bersama kamu.',
       tapeColor: 'rgba(232, 196, 120, 0.72)',
       fallbackPalette: 'linear-gradient(145deg, #fcf0da, #f2ddef, #f7d5e2)',
-      fallbackSymbol: '🌼'
+      fallbackSymbol: '🎮'
     },
     {
       id: 'let-03',
       src: '',
-      alt: 'Cahaya lembut di halaman baru',
-      caption: 'For your new chapter',
-      date: 'Note III',
-      location: 'Letter',
-      category: 'milestones',
-      note: 'Babak baru menunggumu dengan banyak hal indah.',
+      alt: 'Harapan baru untuk bertemu langsung',
+      caption: 'Semoga suatu hari jarak selesai',
+      date: 'Harapan',
+      location: 'Someday',
+      category: 'her-moments',
+      note: 'Pelan-pelan memperbaiki diri, dan berharap suatu hari bisa bertemu dengan versi diriku yang lebih baik.',
       tapeColor: 'rgba(246, 193, 213, 0.72)',
       fallbackPalette: 'linear-gradient(145deg, #fbe0ec, #dce8fc, #f5ecd8)',
       fallbackSymbol: '🕊️'
@@ -227,11 +212,11 @@ export const GALLERIES = {
     {
       id: 'wsh-01',
       src: '',
-      alt: 'Momen tiup lilin ulang tahun',
-      caption: 'Candlelight wish',
+      alt: 'Momen ulang tahun Mila',
+      caption: 'Doa terbaik untukmu',
       date: 'Birthday',
-      category: 'milestones',
-      note: 'Simpan foto ulang tahun di assets/photos/wish/.',
+      category: 'her-moments',
+      note: 'Simpan foto ulang tahun Mila di assets/photos/wish/.',
       tapeColor: 'rgba(232, 196, 120, 0.75)',
       fallbackPalette: 'linear-gradient(145deg, #f8e4b5, #e6c6dc, #cbbfe8)',
       fallbackSymbol: '🎂'
@@ -239,18 +224,18 @@ export const GALLERIES = {
   ],
 
   /**
-   * Opsional: Isi `src` dengan foto di assets/photos/games/ agar kartu Memory Match
-   * menampilkan foto asli! Bila kosong, game otomatis memakai simbol pastel lucu.
+   * Kartu Memory Match — bernuansa cozy game night & jarak jauh.
+   * Opsional: isi `src` dengan foto Mila / screenshot mabar di assets/photos/games/.
    */
   games: [
-    { id: 'gm-1', src: '', label: 'Star', symbol: '🌟' },
-    { id: 'gm-2', src: '', label: 'Bloom', symbol: '🌸' },
-    { id: 'gm-3', src: '', label: 'Cake', symbol: '🎂' },
-    { id: 'gm-4', src: '', label: 'Moon', symbol: '🌙' },
-    { id: 'gm-5', src: '', label: 'Letter', symbol: '💌' },
-    { id: 'gm-6', src: '', label: 'Ribbon', symbol: '🎀' },
-    { id: 'gm-7', src: '', label: 'Cloud', symbol: '☁️' },
-    { id: 'gm-8', src: '', label: 'Coffee', symbol: '☕' }
+    { id: 'gm-1', src: '', label: 'Mabar', symbol: '🎮' },
+    { id: 'gm-2', src: '', label: 'Voice', symbol: '🎧' },
+    { id: 'gm-3', src: '', label: 'Star', symbol: '🌟' },
+    { id: 'gm-4', src: '', label: 'Bloom', symbol: '🌸' },
+    { id: 'gm-5', src: '', label: 'Moon', symbol: '🌙' },
+    { id: 'gm-6', src: '', label: 'Letter', symbol: '💌' },
+    { id: 'gm-7', src: '', label: 'Cake', symbol: '🎂' },
+    { id: 'gm-8', src: '', label: 'Peace', symbol: '🕊️' }
   ],
 
   wishes: [],
@@ -259,14 +244,14 @@ export const GALLERIES = {
     {
       id: 'sur-01',
       src: '',
-      alt: 'Kejutan foto spesial untuk Mila',
-      caption: 'Our brightest wish for you',
-      date: 'Grand Finale',
-      category: 'favorites',
-      note: 'Kamu bisa menyelipkan foto rahasia terbaikmu di assets/photos/surprise/.',
+      alt: 'Foto spesial Mila di Surprise Vault',
+      caption: 'Sampai bertemu suatu hari nanti',
+      date: 'Warm Finale',
+      category: 'her-moments',
+      note: 'Kamu bisa menyelipkan foto favoritmu di assets/photos/surprise/.',
       tapeColor: 'rgba(240, 194, 180, 0.78)',
       fallbackPalette: 'linear-gradient(145deg, #f5cdc1, #cbb7e8, #f7df9d)',
-      fallbackSymbol: '🎆'
+      fallbackSymbol: '🌙'
     }
   ]
 };

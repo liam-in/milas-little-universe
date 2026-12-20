@@ -11,6 +11,7 @@ import {
   LETTER_CONTENT,
   WISH_CONTENT,
   WISH_COLORS,
+  POEM_CONTENT,
   INITIAL_WISHES,
   SURPRISE_CONTENT
 } from '../data/content.js';
@@ -19,6 +20,7 @@ import { AudioPlayerEngine } from './audio-player.js';
 import { initLightbox, openLightbox, createPolaroidElement } from './gallery.js';
 import { initEffects, setEffectsTheme, confettiBurst, launchFireworks } from './effects.js';
 import { mountGamesView, cleanupGames } from './games.js';
+import { renderMascot } from './mascots.js';
 
 const STORAGE_WISHES_KEY = 'mila_universe_wall_wishes';
 const STORAGE_CAKE_WISH_KEY = 'mila_universe_cake_wishes';
@@ -222,9 +224,9 @@ function renderWelcome(root) {
           <p class="hero-tagline">“${SITE_CONFIG.tagline}”</p>
           <p class="hero-desc">${c.description}</p>
           <div class="hero-actions">
-            <a href="#memories" class="btn btn-primary">✦ Begin the Journey</a>
+            <a href="#memories" class="btn btn-primary">✦ Buka Pelan-Pelan</a>
             <button type="button" class="btn btn-soft" id="hero-music-btn">
-              ${audioPlayer?.isPlaying ? '❚❚ Pause Soundtrack' : '♪ Play Soundtrack'}
+              ${audioPlayer?.isPlaying ? '❚❚ Jeda Musik' : '♪ Putar Musik'}
             </button>
           </div>
           <div class="hero-stats">
@@ -240,6 +242,9 @@ function renderWelcome(root) {
         <div class="hero-visual">
           <div class="hero-orbit-ring" aria-hidden="true"></div>
           <div class="hero-stack" id="hero-polaroid-stack"></div>
+          <div class="hero-mascot-corner">
+            ${renderMascot('wave', 'Hai, Mila ✦')}
+          </div>
         </div>
       </div>
 
@@ -277,11 +282,11 @@ function renderWelcome(root) {
   root.querySelector('#hero-music-btn')?.addEventListener('click', (e) => {
     audioPlayer.togglePlay();
     e.currentTarget.textContent = audioPlayer.isPlaying
-      ? '❚❚ Pause Soundtrack'
-      : '♪ Play Soundtrack';
+      ? '❚❚ Jeda Musik'
+      : '♪ Putar Musik';
     if (audioPlayer.isPlaying) {
       confettiBurst(window.innerWidth * 0.5, window.innerHeight * 0.36, 44);
-      showToast('Musik latar dimulai — selamat menjelajah, Mila ♪');
+      showToast('Musik latar dimulai — nikmati pelan-pelan ya, Mila ♪');
     }
   });
 }
@@ -296,11 +301,14 @@ function renderMemories(root) {
   root.innerHTML = `
     <section class="view-panel">
       <div class="section-header">
-        <div class="section-eyebrow">✦ Scrapbook Gallery</div>
-        <h1 class="section-title">Memory <em>Wall</em></h1>
+        <div class="section-eyebrow">✦ Jarak, Layar &amp; Momen Mabar</div>
+        <h1 class="section-title">Our <em>Memories</em></h1>
         <p class="section-subtitle">
-          Kumpulan polaroid kecil yang selalu hangat untuk dibuka kembali. Klik foto mana pun untuk membaca ceritanya atau mulai slideshow.
+          Walau kita belum pernah bertemu langsung, foto-fotomu yang menenangkan dan malam-malam mabar lewat layar selalu punya tempat hangat di sini.
         </p>
+        <div class="header-mascot-slot">
+          ${renderMascot('gamer', 'Malam Mabar & Foto Mila')}
+        </div>
       </div>
 
       <div class="memories-toolbar">
@@ -368,18 +376,21 @@ function renderLetter(root) {
   root.innerHTML = `
     <section class="view-panel">
       <div class="section-header">
-        <div class="section-eyebrow">✦ From The Heart</div>
-        <h1 class="section-title">A Secret <em>Letter</em></h1>
+        <div class="section-eyebrow">✦ Candlelit Parchment</div>
+        <h1 class="section-title">A Letter <em>for You</em></h1>
         <p class="section-subtitle">
-          Beberapa kata terlalu indah kalau hanya disimpan di kepala — buka segel lilin emasnya pelan-pelan ya.
+          Sepucuk surat yang ditulis dengan rendah hati dan tulus — tanpa paksaan, cukup dibaca saat hatimu sedang nyaman.
         </p>
+        <div class="header-mascot-slot">
+          ${renderMascot('letter', 'Dengan tulus ✉')}
+        </div>
       </div>
 
       <div class="letter-stage">
         <div id="letter-slot" style="width:100%;display:flex;flex-direction:column;align-items:center;"></div>
 
         <div class="letter-polaroids">
-          <h3>Tucked Beside the Letter</h3>
+          <h3>Disimpan di Dekat Surat Ini</h3>
           <div class="letter-polaroids-grid" id="letter-polaroids-grid"></div>
         </div>
       </div>
@@ -433,8 +444,8 @@ function renderLetter(root) {
         </div>
         <p class="letter-ps">${escapeHtml(L.ps)}</p>
         <div class="letter-actions">
-          <button type="button" class="btn btn-soft btn-sm" id="fold-letter-btn">↺ Seal Envelope Again</button>
-          <a href="#wish" class="btn btn-primary btn-sm">Next: Make a Wish →</a>
+          <button type="button" class="btn btn-soft btn-sm" id="fold-letter-btn">↺ Lipat Amplop Lagi</button>
+          <a href="#wish" class="btn btn-primary btn-sm">Lanjut: Make a Wish →</a>
         </div>
       </article>
     `;
@@ -467,7 +478,7 @@ function renderWish(root) {
         <div class="section-eyebrow">✦ Birthday Ritual</div>
         <h1 class="section-title">Make a <em>Wish</em></h1>
         <p class="section-subtitle">
-          Di bawah cahaya lilin lembut ini, tarik napas sebentar dan kirimkan doa paling tulus untuk tahun barumu.
+          Semoga tahun baru usiamu lebih ringan, damai, penuh senyum, dan perlahan menyembuhkan luka dari kata-kata kemarin.
         </p>
       </div>
 
@@ -536,15 +547,18 @@ function renderWish(root) {
 
           <p class="cake-status" id="cake-status">${WISH_CONTENT.beforeBlow}</p>
           <div class="cake-controls">
-            <button type="button" class="btn btn-primary btn-sm" id="blow-all-btn">💨 Blow Out Candles</button>
-            <button type="button" class="btn btn-soft btn-sm" id="mic-blow-btn">🎙 Use Mic</button>
-            <button type="button" class="btn btn-ghost btn-sm" id="relight-btn">↻ Relight</button>
+            <button type="button" class="btn btn-primary btn-sm" id="blow-all-btn">💨 Tiup Semua Lilin</button>
+            <button type="button" class="btn btn-soft btn-sm" id="mic-blow-btn">🎙 Pakai Mic</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="relight-btn">↻ Nyalakan Lagi</button>
+          </div>
+          <div class="header-mascot-slot" style="margin-top:16px;">
+            ${renderMascot('wish', 'Berdoa pelan-pelan ✨')}
           </div>
         </div>
 
         <div class="glass-card wish-form-card">
-          <h3>Keep a Secret Wish</h3>
-          <p>Tulis harapanmu untuk tahun ini. Catatan ini disimpan aman secara lokal di browser milikmu.</p>
+          <h3>Simpan Harapanmu</h3>
+          <p>Tulis harapanmu untuk tahun ini. Catatan ini tersimpan aman secara lokal di browser milikmu sendiri.</p>
           <form id="cake-wish-form">
             <textarea
               class="wish-textarea"
@@ -611,9 +625,11 @@ function renderWish(root) {
       `;
       confettiBurst(window.innerWidth * 0.42, window.innerHeight * 0.38, 72);
       launchFireworks(4200);
+      root.querySelector('#wish-mascot')?.classList.add('is-cheering');
       stopMicListener();
     } else {
       panel?.classList.remove('all-blown');
+      root.querySelector('#wish-mascot')?.classList.remove('is-cheering');
       statusEl.innerHTML = `Masih ada <strong>${litLeft}</strong> lilin menyala — klik lilinnya untuk meniup.`;
     }
   };
@@ -646,6 +662,7 @@ function renderWish(root) {
     candles.fill(true);
     root.querySelectorAll('.candle-btn').forEach((b) => b.classList.remove('is-out'));
     panel?.classList.remove('all-blown');
+    root.querySelector('#wish-mascot')?.classList.remove('is-cheering');
     statusEl.textContent = WISH_CONTENT.beforeBlow;
     celebSlot.innerHTML = '';
   });
@@ -716,19 +733,41 @@ function renderWishes(root) {
     return INITIAL_WISHES.map((w) => ({ ...w }));
   };
 
+  const P = POEM_CONTENT;
   root.innerHTML = `
     <section class="view-panel">
       <div class="section-header">
-        <div class="section-eyebrow">✦ Warm Notes</div>
-        <h1 class="section-title">Wishes <em>Wall</em></h1>
+        <div class="section-eyebrow">✦ Twilight Wish Lanterns</div>
+        <h1 class="section-title">Things I <em>Wish for You</em></h1>
         <p class="section-subtitle">
-          Kumpulan pesan manis dan doa baik dari orang-orang yang menyayangimu. Tambahkan catatan baru kapan pun kamu mau!
+          Doa-doa sederhana untuk ketenangan hatimu, kesehatanmu, dan hal-hal kecil yang membuatmu tersenyum — disertai sebait puisi khusus untukmu.
         </p>
       </div>
 
+      <!-- Original Poetic Book Page Card -->
+      <article class="poem-book-card" aria-label="Puisi untuk Mila">
+        <div class="poem-book-inner">
+          <div class="poem-eyebrow">✦ ${escapeHtml(P.eyebrow)} ✦</div>
+          <h2 class="poem-title">${escapeHtml(P.title)}</h2>
+          <p class="poem-subtitle">${escapeHtml(P.subtitle)}</p>
+          <div class="poem-stanzas">
+            ${P.stanzas
+              .map(
+                (stanza, idx) => `
+                  <div class="poem-stanza" style="animation-delay:${idx * 220}ms">
+                    ${stanza.map((line) => `<p>${escapeHtml(line)}</p>`).join('')}
+                  </div>
+                `
+              )
+              .join('')}
+          </div>
+          <p class="poem-footer">${escapeHtml(P.footer)}</p>
+        </div>
+      </article>
+
       <div class="wishes-toolbar">
         <span style="font-size:0.88rem;color:var(--section-ink-muted);" id="wishes-count"></span>
-        <button type="button" class="btn btn-primary btn-sm" id="toggle-composer-btn">+ Write a Wish</button>
+        <button type="button" class="btn btn-primary btn-sm" id="toggle-composer-btn">+ Tambah Doa / Catatan</button>
       </div>
 
       <form class="glass-card wishes-composer" id="wishes-composer">
@@ -866,10 +905,10 @@ function renderSurprise(root) {
   root.innerHTML = `
     <section class="view-panel">
       <div class="section-header">
-        <div class="section-eyebrow">✦ Grand Finale</div>
-        <h1 class="section-title">Surprise <em>Vault</em></h1>
+        <div class="section-eyebrow">✦ Warm Starlight Finale</div>
+        <h1 class="section-title">One Last <em>Surprise</em></h1>
         <p class="section-subtitle">
-          Langit malam penuh bintang untuk menutup perjalananmu — masih ada satu kotak kado rahasia menunggu di sini.
+          Penutup kecil yang jujur di bawah langit bintang — tentang tindakan nyata di luar layar dan harapan bertemu langsung suatu saat nanti.
         </p>
       </div>
       <div id="surprise-slot"></div>
@@ -935,12 +974,13 @@ function renderSurprise(root) {
     slot.innerHTML = `
       <div class="vault-content">
         <div class="glass-card vault-hero-banner">
+          ${renderMascot('reunion', 'Dua cahaya yang dihubungkan oleh doa & kesabaran ✦')}
           <h3>${S.unlockedTitle}</h3>
           <p>${S.unlockedSubtitle}</p>
           <div class="vault-actions">
-            <button type="button" class="btn btn-primary btn-sm" id="btn-grand-fireworks">🎆 Launch Fireworks</button>
-            <button type="button" class="btn btn-soft btn-sm" id="btn-download-card">↓ Download Keepsake Card</button>
-            <button type="button" class="btn btn-ghost btn-sm" id="btn-rewrap-gift">↺ Re-wrap Gift</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-grand-fireworks">🎆 Nyalakan Kembang Api</button>
+            <button type="button" class="btn btn-soft btn-sm" id="btn-download-card">↓ Simpan Kartu Kenangan</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-rewrap-gift">↺ Tutup Kado Lagi</button>
           </div>
         </div>
 
@@ -1069,10 +1109,10 @@ function downloadKeepsakeCard() {
   ctx.fillStyle = '#533d63';
   ctx.font = '400 30px "Plus Jakarta Sans", sans-serif';
   const lines = [
-    'May your days stay soft, bright,',
-    'and endlessly filled with gentle laughter.',
-    'Thank you for bringing so much warmth',
-    'into this little world.'
+    'Selamat ulang tahun, Mila.',
+    'Semoga hatimu selalu tenang, aman,',
+    'dikelilingi hal-hal baik, dan sampai',
+    'bertemu di dunia nyata suatu hari nanti.'
   ];
   lines.forEach((line, idx) => ctx.fillText(line, 540, 845 + idx * 52));
 

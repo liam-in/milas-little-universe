@@ -8,6 +8,7 @@
 import { GALLERIES } from '../data/galleries.js';
 import { QUIZ_QUESTIONS } from '../data/content.js';
 import { confettiBurst } from './effects.js';
+import { renderMascot } from './mascots.js';
 
 const SCORE_KEY = 'mila_universe_game_scores';
 
@@ -55,22 +56,25 @@ export function mountGamesView(container, notify) {
     container.innerHTML = `
       <section class="view-panel">
         <div class="section-header">
-          <div class="section-eyebrow">✦ Playful Corner</div>
-          <h1 class="section-title">Mini <em>Games</em></h1>
+          <div class="section-eyebrow">✦ Cozy Game Night</div>
+          <h1 class="section-title">Little <em>Games</em></h1>
           <p class="section-subtitle">
-            Tiga permainan kecil yang santai dan manis untuk mengisi senyummu hari ini. Skor terbaik otomatis tersimpan!
+            Quest kecil bernuansa malam mabar — ringan, santai, dan dibuat untuk menemani waktu istirahatmu tanpa tekanan apa pun.
           </p>
+          <div class="header-mascot-slot">
+            ${renderMascot('gamer', 'Cozy Quest Mode')}
+          </div>
         </div>
 
         <div class="games-tabs" role="tablist" aria-label="Choose a mini game">
           <button type="button" role="tab" class="game-tab ${currentTab === 'memory' ? 'is-active' : ''}" data-game="memory">
-            🃏 Memory Match
+            🃏 Cozy Memory Match
           </button>
           <button type="button" role="tab" class="game-tab ${currentTab === 'stars' ? 'is-active' : ''}" data-game="stars">
-            🌟 Catch the Stars
+            🌟 Catch the Starlight
           </button>
           <button type="button" role="tab" class="game-tab ${currentTab === 'quiz' ? 'is-active' : ''}" data-game="quiz">
-            💖 Mila Quiz
+            💖 Cozy Mila Quiz
           </button>
         </div>
 

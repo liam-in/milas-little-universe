@@ -367,6 +367,111 @@ body[data-section="surprise"] .universe-grain {
   }
 }
 
+/* Constellations & Sky Floaters */
+.universe-constellations {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--section-accent);
+  opacity: 0.34;
+  pointer-events: none;
+  transition: opacity 700ms ease, color 700ms ease;
+}
+
+body[data-section="wish"] .universe-constellations,
+body[data-section="surprise"] .universe-constellations {
+  color: #f8e2a6;
+  opacity: 0.48;
+}
+
+.sky-floaters {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sky-cloud {
+  position: absolute;
+  width: 190px;
+  height: 54px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.38);
+  filter: blur(2px);
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+
+.sky-cloud::before,
+.sky-cloud::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.sky-cloud::before {
+  width: 78px;
+  height: 78px;
+  top: -34px;
+  left: 28px;
+}
+
+.sky-cloud::after {
+  width: 58px;
+  height: 58px;
+  top: -22px;
+  right: 32px;
+}
+
+.sky-cloud--1 {
+  top: 14%;
+  left: 6%;
+  animation: cloudDrift 28s ease-in-out infinite alternate;
+}
+
+.sky-cloud--2 {
+  bottom: 18%;
+  right: 8%;
+  transform: scale(0.84);
+  animation: cloudDrift 34s ease-in-out infinite alternate-reverse;
+}
+
+body[data-section="memories"] .sky-cloud,
+body[data-section="games"] .sky-cloud {
+  opacity: 0.72;
+}
+
+.sky-plane {
+  position: absolute;
+  top: 22%;
+  left: -60px;
+  width: 34px;
+  height: 34px;
+  color: var(--section-accent);
+  opacity: 0;
+  animation: paperPlaneFly 26s linear infinite;
+}
+
+body[data-section="welcome"] .sky-plane,
+body[data-section="letter"] .sky-plane,
+body[data-section="wishes"] .sky-plane {
+  opacity: 0.55;
+}
+
+@keyframes cloudDrift {
+  from { transform: translateX(0) translateY(0); }
+  to { transform: translateX(46px) translateY(-10px); }
+}
+
+@keyframes paperPlaneFly {
+  0% { transform: translate(-40px, 40px) rotate(-12deg); opacity: 0; }
+  12% { opacity: 0.55; }
+  88% { opacity: 0.55; }
+  100% { transform: translate(calc(100vw + 80px), -120px) rotate(-6deg); opacity: 0; }
+}
+
 /* Respect Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   html {

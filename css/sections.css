@@ -1482,6 +1482,215 @@
   75% { transform: rotate(-4deg) scale(1.04); }
 }
 
+/* ==========================================================================
+   8. POETIC BOOK CARD ("Sebait untuk Mila") & INLINE SVG MASCOTS
+   ========================================================================== */
+.poem-book-card {
+  max-width: 740px;
+  margin: 0 auto 34px;
+  padding: 14px;
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(255, 250, 245, 0.88), rgba(246, 236, 252, 0.84));
+  border: 1px solid rgba(232, 196, 120, 0.42);
+  box-shadow: 0 22px 54px rgba(72, 48, 96, 0.12);
+  backdrop-filter: blur(14px);
+}
+
+.poem-book-inner {
+  padding: clamp(24px, 4.5vw, 44px) clamp(20px, 4vw, 40px);
+  border-radius: 20px;
+  border: 1px dashed rgba(201, 150, 69, 0.38);
+  text-align: center;
+  background: rgba(255, 253, 250, 0.72);
+  color: #3a2a4a;
+}
+
+.poem-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #b78439;
+  margin-bottom: 10px;
+}
+
+.poem-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 2.8rem);
+  font-weight: 600;
+  font-style: italic;
+  color: #4f356c;
+  margin-bottom: 6px;
+}
+
+.poem-subtitle {
+  font-size: 0.9rem;
+  color: #745f88;
+  max-width: 48ch;
+  margin: 0 auto 26px;
+}
+
+.poem-stanzas {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.poem-stanza {
+  font-family: var(--font-display);
+  font-size: clamp(1.12rem, 2vw, 1.32rem);
+  line-height: 1.78;
+  color: #402e52;
+  animation: poemFadeIn 680ms var(--ease-dreamy) both;
+}
+
+.poem-stanza p {
+  margin: 0;
+}
+
+.poem-footer {
+  margin-top: 26px;
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  color: #9672c4;
+}
+
+@keyframes poemFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Inline SVG Mascots */
+.header-mascot-slot {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.hero-mascot-corner {
+  position: relative;
+  z-index: 6;
+  margin-top: -12px;
+}
+
+.mascot-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-glass-strong);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(12px);
+  animation: mascotFloat 4.2s ease-in-out infinite;
+}
+
+.mascot-svg {
+  width: 62px;
+  height: 56px;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.mascot-caption {
+  font-family: var(--font-hand);
+  font-size: 1.22rem;
+  font-weight: 600;
+  color: var(--section-ink);
+  padding-right: 4px;
+}
+
+.mascot-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mascotBlink 4.6s ease-in-out infinite;
+}
+
+.mascot-arm {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: mascotWave 2.2s ease-in-out infinite;
+}
+
+.mascot-prop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gentleFloat 3s ease-in-out infinite;
+}
+
+.mascot-heart {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mascotHeartBeat 1.8s ease-in-out infinite;
+}
+
+.mascot-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseSoft 2.4s ease-in-out infinite;
+}
+
+.mascot--wish.is-cheering {
+  animation: mascotCheer 620ms var(--ease-spring) 3, mascotFloat 4.2s ease-in-out infinite;
+}
+
+.mascot-reunion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.mascot-reunion-svg {
+  width: min(290px, 82vw);
+  height: auto;
+  overflow: visible;
+}
+
+.reunion-left {
+  animation: mascotFloat 4s ease-in-out infinite;
+}
+
+.reunion-right {
+  animation: mascotFloat 4s ease-in-out 0.65s infinite;
+}
+
+.reunion-thread {
+  animation: threadPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes mascotFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes mascotBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.12); }
+}
+
+@keyframes mascotWave {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(18deg); }
+}
+
+@keyframes mascotHeartBeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+
+@keyframes mascotCheer {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10px) scale(1.06); }
+}
+
+@keyframes threadPulse {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+
 /* ---------- Responsive Section Layouts ---------- */
 @media (max-width: 980px) {
   .hero-grid {
