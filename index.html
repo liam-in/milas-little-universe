@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mila's Little Universe — A Little World Made Just for You</title>
+  <title>Mila's Little Universe — Hadiah Kecil untuk Mila</title>
   <meta
     name="description"
-    content="A dreamy pastel interactive birthday website made especially for Mila — with memories, music, a love letter, birthday cake, mini games, wishes wall, and surprises."
+    content="Sebuah ruang kecil yang aku buat khusus untuk merayakan ulang tahun Mila — berisi foto-foto keseharianmu, momen mabar online, surat tulus, kue ulang tahun, game santai, dan doa baik."
   />
   <meta name="theme-color" content="#f6c1d5" />
   <link
@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="./css/sections.css" />
 </head>
 <body data-section="welcome">
-  <a href="#view-root" class="skip-link">Skip to main content</a>
+  <a href="#view-root" class="skip-link">Langsung ke konten utama</a>
 
   <!-- Ambient Pastel Universe Layers -->
   <div class="universe-backdrop" aria-hidden="true">
@@ -68,18 +68,18 @@
 
   <!-- Persistent Floating Top Navigation -->
   <header class="top-nav-wrap">
-    <nav class="top-nav" aria-label="Primary navigation">
+    <nav class="top-nav" aria-label="Navigasi utama">
       <a href="#welcome" class="brand-mark" data-nav="welcome">
         <span class="brand-star" aria-hidden="true">✦</span>
-        <span class="brand-text">Mila's Universe</span>
+        <span class="brand-text">Untuk Mila</span>
       </a>
       <div class="nav-links" id="desktop-nav-links"></div>
       <button
         type="button"
         class="nav-music-pill"
         id="nav-playlist-btn"
-        aria-label="Toggle music playlist"
-        title="Open Playlist"
+        aria-label="Buka daftar lagu"
+        title="Buka Playlist"
       >
         ♪
       </button>
@@ -93,33 +93,33 @@
   <nav class="mobile-dock" id="mobile-dock" aria-label="Mobile navigation"></nav>
 
   <!-- Mobile All-Menus Sheet -->
-  <div class="mobile-menu-sheet" id="mobile-menu-sheet" role="dialog" aria-modal="true" aria-label="All menus">
+  <div class="mobile-menu-sheet" id="mobile-menu-sheet" role="dialog" aria-modal="true" aria-label="Semua menu">
     <div class="sheet-card">
       <div class="sheet-header">
-        <h2 class="sheet-title">Explore Mila's World</h2>
-        <button type="button" class="icon-btn" id="close-menu-sheet" aria-label="Close menu">✕</button>
+        <h2 class="sheet-title">Ruang Kecil untuk Mila</h2>
+        <button type="button" class="icon-btn" id="close-menu-sheet" aria-label="Tutup menu">✕</button>
       </div>
       <div class="sheet-grid" id="sheet-nav-grid"></div>
     </div>
   </div>
 
   <!-- Persistent Multi-Playlist Mini Audio Player -->
-  <aside class="audio-dock" aria-label="Music player">
-    <div class="playlist-drawer" id="playlist-drawer" aria-label="Playlist drawer">
+  <aside class="audio-dock" aria-label="Pemutar musik">
+    <div class="playlist-drawer" id="playlist-drawer" aria-label="Daftar lagu">
       <div class="drawer-header">
         <div>
           <h2 class="drawer-title" id="drawer-playlist-name">Mila's Overture</h2>
-          <p class="drawer-sub" id="drawer-playlist-mood">Soft &amp; Dreamy</p>
+          <p class="drawer-sub" id="drawer-playlist-mood">Lembut &amp; Tenang</p>
         </div>
-        <button type="button" class="icon-btn" id="drawer-close-btn" aria-label="Close playlist">✕</button>
+        <button type="button" class="icon-btn" id="drawer-close-btn" aria-label="Tutup playlist">✕</button>
       </div>
-      <div class="playlist-tabs" id="playlist-tabs" role="tablist" aria-label="Menu playlists"></div>
+      <div class="playlist-tabs" id="playlist-tabs" role="tablist" aria-label="Playlist per menu"></div>
       <div class="track-list" id="track-list"></div>
       <div class="drawer-footer">
         <div class="drawer-toggles">
-          <button type="button" class="toggle-chip" id="toggle-shuffle" aria-pressed="false">⇄ Shuffle</button>
+          <button type="button" class="toggle-chip" id="toggle-shuffle" aria-pressed="false">⇄ Acak</button>
           <button type="button" class="toggle-chip" id="toggle-autoswitch" aria-pressed="false" title="Otomatis ganti playlist saat berpindah menu">
-            ✦ Auto-switch
+            ✦ Ganti Otomatis
           </button>
         </div>
         <div class="volume-wrap">
@@ -142,31 +142,31 @@
             <span class="player-title" id="player-title">Starlight Prologue</span>
             <span class="player-mode-tag" id="player-mode-tag">Demo</span>
           </div>
-          <div class="player-artist" id="player-artist">Little Universe Music Box</div>
+          <div class="player-artist" id="player-artist">Lagu pengantar lembut untuk Mila</div>
         </div>
         <div class="player-controls">
-          <button type="button" class="icon-btn" id="player-prev-btn" aria-label="Previous track">‹</button>
-          <button type="button" class="player-play-btn" id="player-play-btn" aria-label="Play music">▶</button>
-          <button type="button" class="icon-btn" id="player-next-btn" aria-label="Next track">›</button>
-          <button type="button" class="icon-btn" id="player-list-btn" aria-label="Open playlist">☰</button>
+          <button type="button" class="icon-btn" id="player-prev-btn" aria-label="Lagu sebelumnya">‹</button>
+          <button type="button" class="player-play-btn" id="player-play-btn" aria-label="Putar musik">▶</button>
+          <button type="button" class="icon-btn" id="player-next-btn" aria-label="Lagu berikutnya">›</button>
+          <button type="button" class="icon-btn" id="player-list-btn" aria-label="Buka daftar lagu">☰</button>
         </div>
       </div>
       <div class="player-progress-row">
         <span class="player-time" id="player-current-time">0:00</span>
-        <input type="range" class="player-seek" id="player-seek" min="0" max="100" value="0" aria-label="Seek track position" />
+        <input type="range" class="player-seek" id="player-seek" min="0" max="100" value="0" aria-label="Posisi lagu" />
         <span class="player-time" id="player-duration">2:56</span>
       </div>
     </div>
   </aside>
 
   <!-- Global Gallery Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo lightbox">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Tampilan foto">
     <div class="lightbox-card">
-      <button type="button" class="lightbox-close" id="lb-close" aria-label="Close lightbox">✕</button>
+      <button type="button" class="lightbox-close" id="lb-close" aria-label="Tutup foto">✕</button>
       <div class="lightbox-media">
         <div id="lb-media-content" style="width:100%;height:100%;display:flex;"></div>
-        <button type="button" class="lightbox-nav lightbox-prev" id="lb-prev" aria-label="Previous photo">‹</button>
-        <button type="button" class="lightbox-nav lightbox-next" id="lb-next" aria-label="Next photo">›</button>
+        <button type="button" class="lightbox-nav lightbox-prev" id="lb-prev" aria-label="Foto sebelumnya">‹</button>
+        <button type="button" class="lightbox-nav lightbox-next" id="lb-next" aria-label="Foto berikutnya">›</button>
       </div>
       <div class="lightbox-body">
         <div class="lightbox-meta" id="lb-meta"></div>
@@ -174,7 +174,7 @@
         <p class="lightbox-note" id="lb-note"></p>
         <div class="lightbox-footer">
           <span class="lightbox-counter" id="lb-counter">1 / 1</span>
-          <button type="button" class="btn btn-soft btn-sm" id="lb-slideshow-btn">▶ Slideshow</button>
+          <button type="button" class="btn btn-soft btn-sm" id="lb-slideshow-btn">▶ Putar Slideshow</button>
         </div>
       </div>
     </div>

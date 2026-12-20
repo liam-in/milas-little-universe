@@ -250,8 +250,8 @@ function renderWelcome(root) {
 
       <div class="destinations-section">
         <div class="destinations-heading">
-          <h2>Inside Your Little Universe</h2>
-          <p>Pilih pintu kecil mana pun untuk mulai menjelajah.</p>
+          <h2>Isi Ruang Kecil untuk Kamu</h2>
+          <p>Pilih bagian mana pun yang ingin kamu buka lebih dulu.</p>
         </div>
         <div class="destinations-grid">
           ${c.destinations
@@ -261,7 +261,7 @@ function renderWelcome(root) {
                   <div class="dest-icon" aria-hidden="true">${d.icon}</div>
                   <h3 class="dest-title">${d.title}</h3>
                   <p class="dest-desc">${d.desc}</p>
-                  <span class="dest-cta">Explore →</span>
+                  <span class="dest-cta">Buka →</span>
                 </a>
               `
             )
@@ -301,48 +301,86 @@ function renderMemories(root) {
   root.innerHTML = `
     <section class="view-panel">
       <div class="section-header">
-        <div class="section-eyebrow">✦ Jarak, Layar &amp; Momen Mabar</div>
-        <h1 class="section-title">Our <em>Memories</em></h1>
+        <div class="section-eyebrow">✦ Foto Solo Mila &amp; Mabar Online</div>
+        <h1 class="section-title">Little Pieces of You <em>&amp; Our Game Nights</em></h1>
         <p class="section-subtitle">
-          Walau kita belum pernah bertemu langsung, foto-fotomu yang menenangkan dan malam-malam mabar lewat layar selalu punya tempat hangat di sini.
+          Walau kita belum pernah bertemu di dunia nyata, melihat foto-foto keseharianmu dan bermain game bareng di balik layar selalu jadi bagian paling menenangkan bagiku.
         </p>
         <div class="header-mascot-slot">
-          ${renderMascot('gamer', 'Malam Mabar & Foto Mila')}
+          ${renderMascot('gamer', 'Dua layar, satu tawa 🎮')}
         </div>
       </div>
 
       <div class="memories-toolbar">
-        <div class="filter-chips" id="memory-filters" role="tablist" aria-label="Filter memories">
+        <div class="filter-chips" id="memory-filters" role="tablist" aria-label="Filter galeri">
           ${MEMORY_FILTERS.map(
             (f) =>
               `<button type="button" role="tab" aria-selected="${f.id === activeFilter}" class="filter-chip ${f.id === activeFilter ? 'is-active' : ''}" data-filter="${f.id}">${f.label}</button>`
           ).join('')}
         </div>
-        <button type="button" class="btn btn-soft btn-sm" id="mem-slideshow-start">▶ Start Slideshow</button>
+        <button type="button" class="btn btn-soft btn-sm" id="mem-slideshow-start">▶ Putar Slideshow</button>
       </div>
 
-      <div class="memories-grid" id="memories-grid"></div>
+      <div id="memories-content"></div>
       ${footerHTML()}
     </section>
   `;
 
-  const grid = root.querySelector('#memories-grid');
+  const host = root.querySelector('#memories-content');
 
   const getFiltered = () =>
     activeFilter === 'all'
       ? allItems
       : allItems.filter((item) => item.category === activeFilter);
 
-  const renderGrid = () => {
-    const items = getFiltered();
-    grid.innerHTML = '';
-    if (!items.length) {
-      grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--section-ink-muted);">Belum ada foto di kategori ini.</p>`;
-      return;
-    }
+  const renderSubsection = (title, subtitle, items, gridClass) => {
+    if (!items.length) return;
+    const section = document.createElement('div');
+    section.className = 'gallery-group';
+    section.innerHTML = `
+      <div class="gallery-group-header">
+        <h2>${title}</h2>
+        <p>${subtitle}</p>
+      </div>
+      <div class="${gridClass}"></div>
+    `;
+    const grid = section.querySelector(`.${gridClass}`);
     items.forEach((item, i) => {
       grid.appendChild(createPolaroidElement(item, i, (idx) => openLightbox(items, idx)));
     });
+    host.appendChild(section);
+  };
+
+  const renderGrid = () => {
+    host.innerHTML = '';
+    if (activeFilter === 'all') {
+      renderSubsection(
+        '✦ Her Daily Moments',
+        'Potret solo keseharianmu yang selalu bikin tenang saat aku melihatnya dari jauh.',
+        allItems.filter((item) => item.category === 'her-moments'),
+        'memories-grid memories-grid--solo'
+      );
+      renderSubsection(
+        '🎮 Game Night Screenshots',
+        'Tangkapan layar malam mabar online kita — bingkai lebar 16:10 supaya tampilan game tetap utuh.',
+        allItems.filter((item) => item.category === 'game-nights'),
+        'memories-grid memories-grid--mabar'
+      );
+    } else if (activeFilter === 'her-moments') {
+      renderSubsection(
+        '✦ Her Daily Moments',
+        'Foto solo Mila sehari-hari (slot assets/photos/memories/mila-XX.jpg).',
+        getFiltered(),
+        'memories-grid memories-grid--solo'
+      );
+    } else {
+      renderSubsection(
+        '🎮 Game Night Screenshots',
+        'Screenshot momen mabar online kita (slot assets/photos/memories/mabar-XX.jpg).',
+        getFiltered(),
+        'memories-grid memories-grid--mabar'
+      );
+    }
   };
 
   root.querySelectorAll('.filter-chip').forEach((btn) => {
@@ -377,12 +415,12 @@ function renderLetter(root) {
     <section class="view-panel">
       <div class="section-header">
         <div class="section-eyebrow">✦ Candlelit Parchment</div>
-        <h1 class="section-title">A Letter <em>for You</em></h1>
+        <h1 class="section-title">Surat <em>Untukmu</em></h1>
         <p class="section-subtitle">
-          Sepucuk surat yang ditulis dengan rendah hati dan tulus — tanpa paksaan, cukup dibaca saat hatimu sedang nyaman.
+          Dari aku untuk Mila — ucapan ulang tahun dan permintaan maaf yang tulus, tanpa alasan pembenaran dan tanpa paksaan apa pun.
         </p>
         <div class="header-mascot-slot">
-          ${renderMascot('letter', 'Dengan tulus ✉')}
+          ${renderMascot('letter', 'Dengan rendah hati ✉')}
         </div>
       </div>
 
@@ -390,7 +428,7 @@ function renderLetter(root) {
         <div id="letter-slot" style="width:100%;display:flex;flex-direction:column;align-items:center;"></div>
 
         <div class="letter-polaroids">
-          <h3>Disimpan di Dekat Surat Ini</h3>
+          <h3>Foto Solo &amp; Mabar yang Mengingatkanku Padamu</h3>
           <div class="letter-polaroids-grid" id="letter-polaroids-grid"></div>
         </div>
       </div>
@@ -620,7 +658,7 @@ function renderWish(root) {
       celebSlot.innerHTML = `
         <div class="wish-reveal-box">
           <div class="affirmation">“${aff}”</div>
-          <p style="font-size:0.84rem;color:var(--section-ink-muted);">Make sure to save your wish so the universe remembers it.</p>
+          <p style="font-size:0.84rem;color:var(--section-ink-muted);">Kamu bisa menyimpan harapanmu di kotak sebelah jika mau.</p>
         </div>
       `;
       confettiBurst(window.innerWidth * 0.42, window.innerHeight * 0.38, 72);
@@ -773,17 +811,17 @@ function renderWishes(root) {
       <form class="glass-card wishes-composer" id="wishes-composer">
         <div class="composer-grid">
           <div>
-            <label class="field-label" for="wish-author-input">From</label>
-            <input type="text" id="wish-author-input" class="field-input" placeholder="Your name" maxlength="40" required />
+            <label class="field-label" for="wish-author-input">Judul / Dari</label>
+            <input type="text" id="wish-author-input" class="field-input" placeholder="Mis. Doa #07 / Nama" maxlength="40" required />
           </div>
           <div>
-            <label class="field-label" for="wish-rel-input">Relation / Tag</label>
-            <input type="text" id="wish-rel-input" class="field-input" placeholder="Bestie, Family, Fan..." maxlength="40" />
+            <label class="field-label" for="wish-rel-input">Tema</label>
+            <input type="text" id="wish-rel-input" class="field-input" placeholder="Ketenangan, Kesehatan..." maxlength="40" />
           </div>
         </div>
         <div style="margin-bottom:14px;">
-          <label class="field-label" for="wish-msg-input">Birthday Message</label>
-          <textarea id="wish-msg-input" class="field-textarea" rows="3" placeholder="Tulis doa atau ucapan hangat untuk Mila..." maxlength="320" required></textarea>
+          <label class="field-label" for="wish-msg-input">Isi Doa / Catatan</label>
+          <textarea id="wish-msg-input" class="field-textarea" rows="3" placeholder="Tulis doa atau catatan hangat untuk Mila..." maxlength="320" required></textarea>
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;">
           <div>
@@ -986,7 +1024,7 @@ function renderSurprise(root) {
 
         <div>
           <h3 class="font-display" style="font-size:1.85rem;text-align:center;margin-bottom:18px;color:var(--gold);">
-            Special Redeemable Coupons
+            Kupon Kecil yang Selalu Berlaku
           </h3>
           <div class="coupons-grid">
             ${S.coupons
@@ -1110,9 +1148,9 @@ function downloadKeepsakeCard() {
   ctx.font = '400 30px "Plus Jakarta Sans", sans-serif';
   const lines = [
     'Selamat ulang tahun, Mila.',
-    'Semoga hatimu selalu tenang, aman,',
-    'dikelilingi hal-hal baik, dan sampai',
-    'bertemu di dunia nyata suatu hari nanti.'
+    'Maaf atas kata kasar kemarin.',
+    'Aku akan membuktikan perubahan',
+    'lewat sikap yang tenang & sabar.'
   ];
   lines.forEach((line, idx) => ctx.fillText(line, 540, 845 + idx * 52));
 

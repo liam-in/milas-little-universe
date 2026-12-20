@@ -1,173 +1,176 @@
 /**
- * Mila's Little Universe — Personal Text & Interactive Content
+ * Mila's Little Universe — content.js (HARD REWRITE)
  * ------------------------------------------------------------------
- * Edisi Lebih Hangat, Jujur & Hidup.
- * Semua teks disesuaikan dengan cerita nyata: terpisah jarak & layar,
- * kenangan mabar, serta niat tulus untuk memperbaiki diri dengan tenang.
+ * Sudut pandang: 100% dari "aku" untuk "kamu / Mila".
+ * Fakta nyata: LDR / online (belum pernah bertemu di dunia nyata).
+ * Aset foto hanya terdiri dari:
+ *   1) Foto solo Mila sehari-hari (mila-XX.jpg)
+ *   2) Screenshot momen mabar online (mabar-XX.jpg)
+ * Nada: hangat, rendah hati, jujur mengakui salah, tanpa memaksa.
  */
 
 export const SITE_CONFIG = {
   recipientName: 'Mila',
   siteTitle: "Mila's Little Universe",
-  tagline: 'A Little World Made Just for You',
+  tagline: 'Hadiah Kecil dari Aku, Khusus untuk Kamu',
   birthdayLabel: 'Birthday Edition',
   year: '2026',
-  madeBy: 'Dibuat dengan tulus, belajar mencintai dengan lebih tenang'
+  madeBy: 'Dibuat dengan tulus oleh aku, untuk Mila'
 };
 
 export const NAV_ITEMS = [
   { id: 'welcome', label: 'Welcome', short: 'Home', emoji: '✦' },
-  { id: 'memories', label: 'Our Memories', short: 'Memories', emoji: '🎮' },
-  { id: 'letter', label: 'A Letter for You', short: 'Letter', emoji: '✉' },
-  { id: 'wish', label: 'Make a Wish', short: 'Wish', emoji: '🎂' },
+  { id: 'memories', label: 'Foto & Mabar', short: 'Galeri', emoji: '🎮' },
+  { id: 'letter', label: 'Surat Untukmu', short: 'Surat', emoji: '✉' },
+  { id: 'wish', label: 'Make a Wish', short: 'Doa', emoji: '🎂' },
   { id: 'games', label: 'Little Games', short: 'Games', emoji: '🕹️' },
-  { id: 'wishes', label: 'Things I Wish', short: 'Wishes', emoji: '🏮' },
-  { id: 'surprise', label: 'One Last Surprise', short: 'Surprise', emoji: '🌙' }
+  { id: 'wishes', label: 'Doa & Puisi', short: 'Puisi', emoji: '🏮' },
+  { id: 'surprise', label: 'Penutup Kecil', short: 'Kado', emoji: '🌙' }
 ];
 
 export const WELCOME_CONTENT = {
   badge: 'Selamat Ulang Tahun, Mila ✦',
-  titleLine1: 'Welcome to',
-  titleLine2: "Mila's World",
+  titleLine1: 'Sebuah Ruang Kecil',
+  titleLine2: 'untuk Kamu, Mila',
   description:
-    'Ruang kecil ini dibuat khusus untuk merayakan ulang tahunmu — dengan tenang, tanpa tuntutan apa pun. Kamu bisa membukanya pelan-pelan, memutar musiknya, dan menikmati setiap sudutnya sesuai kenyamananmu.',
+    'Aku membuat halaman kecil ini khusus untuk merayakan ulang tahunmu. Tanpa tuntutan, tanpa terburu-buru — cukup buka pelan-pelan saat hatimu sedang tenang, putar lagunya, dan baca seperlunya.',
   stats: [
-    { value: '7', label: 'Ruang Kecil' },
-    { value: '3', label: 'Cozy Games' },
-    { value: '1', label: 'Puisi & Doa' }
+    { value: '2', label: 'Jenis Momen' },
+    { value: '3', label: 'Game Santai' },
+    { value: '4', label: 'Bait Puisi' }
   ],
   destinations: [
     {
       id: 'memories',
-      icon: '🎮',
-      title: 'Our Memories',
-      desc: 'Jarak, layar, foto-fotomu yang menenangkan, dan momen mabar yang selalu bikin malam terasa hangat.',
+      icon: '🖼️',
+      title: 'Foto-Foto Kamu & Malam Mabar',
+      desc: 'Dua rak sederhana yang aku simpan: potret keseharianmu dan tangkapan layar saat kita bermain game online.',
       glow: 'rgba(233, 168, 188, 0.36)'
     },
     {
       id: 'letter',
       icon: '💌',
-      title: 'A Letter for You',
-      desc: 'Sepucuk surat tulus berisi ucapan selamat ulang tahun, penyesalan, dan komitmen untuk belajar lebih tenang.',
+      title: 'Surat Permintaan Maaf',
+      desc: 'Ucapan ulang tahun yang jujur dari aku, sekaligus pengakuan salah tanpa alasan apa pun atas kata-kataku kemarin.',
       glow: 'rgba(215, 204, 248, 0.42)'
     },
     {
       id: 'wish',
       icon: '🎂',
       title: 'Make a Wish',
-      desc: 'Tiup lilin ulang tahunmu pelan-pelan dan simpan harapan baik untuk hari-hari yang lebih damai.',
+      desc: 'Kue kecil dengan lilin yang bisa kamu tiup pelan-pelan, tempat menyimpan harapan baik untuk tahun barumu.',
       glow: 'rgba(232, 196, 120, 0.38)'
     },
     {
       id: 'games',
       icon: '🕹️',
-      title: 'Little Games',
-      desc: 'Quest kecil bernuansa cozy game night — ringan, santai, dan dibuat untuk menemani waktu istirahatmu.',
+      title: 'Cozy Game Night',
+      desc: 'Tiga mini game ringan yang terinspirasi dari kebiasaan kita mabar online — santai dan tidak bikin stres.',
       glow: 'rgba(203, 231, 255, 0.5)'
     },
     {
       id: 'wishes',
       icon: '🏮',
       title: 'Things I Wish for You',
-      desc: 'Kumpulan doa untuk ketenangan hatimu, ditambah satu puisi orisinal: “Sebait untuk Mila”.',
+      desc: 'Doa-doa baik untuk kesehatan dan ketenanganmu, plus satu puisi baru: “Di Balik Layar, Untuk Mila”.',
       glow: 'rgba(255, 226, 209, 0.52)'
     },
     {
       id: 'surprise',
       icon: '🌙',
       title: 'One Last Surprise',
-      desc: 'Penutup kecil yang jujur: tentang tindakan nyata di luar layar, dan harapan bertemu suatu hari nanti.',
+      desc: 'Pesan penutup singkat: bahwa perubahan tidak akan kubuktikan lewat web ini, tapi lewat sikap nyata sehari-hari.',
       glow: 'rgba(240, 194, 180, 0.42)'
     }
   ]
 };
 
 export const LETTER_CONTENT = {
-  dateLabel: 'Untukmu, di Hari Ulang Tahunmu',
+  dateLabel: 'Dari Aku, di Hari Ulang Tahunmu',
   recipientLabel: 'Untuk',
   recipientName: 'Mila',
   sealMonogram: 'M',
   salutation: 'Selamat ulang tahun, Mila.',
   paragraphs: [
-    'Pertama-tama, aku ingin mengucapkan selamat ulang tahun dengan setulus-tulusnya. Terima kasih sudah bertahan, tumbuh, dan tetap menjadi pribadi yang lembut sampai hari ini. Kamu layak dirayakan dengan cara yang paling hangat dan paling tenang.',
-    'Di ruang kecil ini, aku juga ingin menyampaikan permintaan maaf yang jujur dan tanpa alasan apa pun. Aku sadar, sikap dan ucapanku sebelumnya yang sempat kasar dan bernada tinggi telah melukai perasaanmu. Tidak ada pembenaran untuk itu — suara tinggi dan kata yang kasar tidak pernah pantas diterima oleh siapa pun, apalagi oleh seseorang yang sangat aku sayangi.',
-    'Meski kita belum pernah bertemu langsung dan baru terhubung lewat layar, perasaanmu tetap nyata dan berharga. Aku menyesal karena sempat membuat ruang komunikasi kita terasa tidak aman, padahal seharusnya aku menjadi tempat yang tenang untukmu pulang bercerita.',
-    'Aku tidak menulis ini untuk memaksamu langsung melupakan semuanya atau menuntut keadaan kembali seperti semula dalam semalam. Aku menghargai waktu, ruang, dan perasaanmu sepenuhnya. Dari diriku sendiri, aku berkomitmen untuk belajar lebih sabar, menahan emosi saat keadaan memanas, mendengarkan dengan lebih tenang, dan menjaga cara bicaraku agar tidak lagi menyakitimu.',
-    'Semoga di usia yang baru ini, hatimu selalu diberi rasa aman, langkahmu dimudahkan, dan hal-hal baik datang menghampirimu satu per satu. Kalau kamu berkenan memberi kesempatan, aku ingin kita memperbaikinya pelan-pelan — sampai suatu hari nanti kita benar-benar bisa bertemu langsung.'
+    'Hal pertama yang ingin aku sampaikan hari ini sederhana: selamat ulang tahun, Mila. Terima kasih sudah bertahan melewati hari-hari yang tidak selalu ringan, dan tetap hadir sebagai pribadi yang baik. Aku berharap tahun barumu dibuka dengan rasa tenang.',
+    'Di saat yang sama, aku ingin meminta maaf dengan tegas dan jujur. Kemarin aku sudah berkata kasar dan berbicara dengan nada tinggi kepadamu. Tidak ada alasan yang bisa membenarkan sikap itu — bukan karena lelah, bukan karena emosi sesaat, bukan karena apa pun. Nada tinggi dan kata kasar tidak pernah pantas kamu terima.',
+    'Aku tahu, walaupun kita masih terhubung lewat layar dan belum pernah berjumpa secara nyata, luka dari sebuah ucapan itu tetap nyata rasanya. Aku benar-benar menyesal karena sudah membuat ruang ngobrol yang seharusnya aman malah terasa menyakitkan buatmu.',
+    'Aku tidak menulis surat ini untuk memaksamu langsung memaafkan atau menuntut semuanya kembali seperti biasa. Aku menghormati waktumu, ruangmu, dan semua perasaan yang sedang kamu rasa sekarang. Tugasku adalah berubah dari diriku sendiri: belajar menahan emosi sebelum berbicara, lebih sabar saat berbeda pendapat, dan mendengarkanmu dengan kepala yang tenang.',
+    'Semoga di usia barumu ini, kamu selalu dijaga oleh hal-hal yang ramah, kesehatan yang utuh, dan hari-hari yang lebih lapang. Jika suatu saat nanti kamu masih berkenan memberi ruang, aku ingin memperbaikinya pelan-pelan — sampai akhirnya kita benar-benar bisa bertemu untuk pertama kalinya.'
   ],
-  closingLine: 'Dengan segala rasa hormat dan tulus,',
-  signature: 'Seseorang yang sedang belajar lebih baik untukmu',
-  ps: 'P.S. Tidak perlu terburu-buru. Ambil waktumu, dan tetap jaga dirimu baik-baik ya, Mila.'
+  closingLine: 'Dengan penuh rasa hormat,',
+  signature: 'Aku, yang sedang belajar lebih tenang',
+  ps: 'P.S. Kamu tidak harus membalas apa pun hari ini. Cukup istirahat dengan nyaman, dan semoga ulang tahunmu tetap terasa hangat.'
 };
 
 export const WISH_CONTENT = {
   candleCount: 5,
-  beforeBlow: 'Klik setiap lilin pelan-pelan untuk meniupnya, atau gunakan tombol di bawah.',
-  afterBlow: 'Semua lilin sudah padam — semoga tahun ini hatimu lebih ringan, damai, dan luka kemarin perlahan pulih. ✨',
+  beforeBlow: 'Klik lilinnya satu per satu untuk meniup, atau tekan tombol tiup di bawah.',
+  afterBlow: 'Semua lilin sudah padam — semoga tahun ini hatimu lebih tenang, sehat, dan selalu dijaga hal-hal baik. ✨',
   affirmations: [
-    'Semoga tahun barumu dipenuhi hari-hari yang tenang, aman, dan penuh senyum tulus.',
-    'Semoga setiap luka yang sempat singgah perlahan sembuh dan diganti ketenangan.',
-    'Kamu berharga, layak didengar dengan lembut, dan pantas bahagia setiap hari.',
-    'Semoga hal-hal kecil yang kamu sukai selalu menemukan jalannya kepadamu.',
-    'Untuk hari ini dan seterusnya: semoga hatimu selalu dijaga oleh kedamaian.'
+    'Semoga hari-hari ke depan terasa lebih ringan dan tidak lagi menyakitkan.',
+    'Semoga setiap langkahmu dimudahkan dan selalu menemukan alasan untuk tersenyum.',
+    'Kamu layak didengar dengan suara yang lembut dan diperlakukan dengan hormat.',
+    'Semoga hal baik yang sedang kamu perjuangkan diam-diam segera terwujud.',
+    'Untuk tahun ini: semoga hatimu selalu punya ruang yang aman dan damai.'
   ]
 };
 
 export const QUIZ_QUESTIONS = [
   {
-    q: 'Saat malam terasa biasa saja, hal apa yang paling sering bikin suasana langsung jadi seru?',
+    q: 'Dalam kebiasaan mabar online, apa hal yang paling sering bikin suasana jadi seru?',
     options: [
-      'Mabar bareng sambil ngobrol & ketawa lewat voice/chat',
-      'Menatap layar loading yang macet di 99%',
-      'Notifikasi update sistem pas lagi seru-serunya main',
-      'Koneksi putus tepat di detik terakhir'
+      'Bisa ketawa bareng lewat voice atau chat walau dari layar berbeda',
+      'Ping mendadak melonjak ke 999ms',
+      'Layar freeze tepat di ronde penentuan',
+      'Server maintenance pas baru mulai login'
     ],
     answer: 0,
-    funFact: 'Walau hanya lewat layar dan suara, malam mabar bareng kamu selalu terasa hangat.'
+    funFact: 'Bukan soal menang terusnya, tapi obrolan dan tawa ringan selama main bareng.'
   },
   {
-    q: 'Hal apa yang paling penting dijaga dalam komunikasi jarak jauh?',
+    q: 'Saat sedang berbeda pendapat lewat chat atau telepon, hal apa yang seharusnya aku jaga?',
     options: [
-      'Kesabaran, nada yang lembut, dan mau saling mendengar dengan tenang',
-      'Membalas dengan nada tinggi saat sama-sama capek',
-      'Memendam semuanya tanpa bicara',
-      'Menyalahkan sinyal atau keadaan'
+      'Menahan emosi, menurunkan nada suara, dan mendengarkan dengan tenang',
+      'Membalas dengan suara tinggi dan kata-kata kasar',
+      'Menyalahkan keadaan atau emosi sesaat',
+      'Membuatmu merasa bersalah'
     ],
     answer: 0,
-    funFact: 'Jarak sudah cukup jauh — cara bicara kita seharusnya selalu jadi jembatan yang lembut.'
+    funFact: 'Aku sedang belajar sungguh-sungguh agar ruang komunikasi kita selalu terasa aman.'
   },
   {
-    q: 'Dari semua momen lewat layar, apa yang paling bikin hati terasa tenang?',
+    q: 'Dari hal-hal sederhana yang ada sekarang, mana yang paling sering bikin aku merasa tenang?',
     options: [
-      'Melihat foto-fotomu dan mendengar ceritamu dengan nyaman',
-      'Battery HP tinggal 2% tanpa charger',
-      'Alarm pagi bunyi lima kali berturut-turut',
-      'Lupa save progress game'
+      'Melihat foto-foto keseharianmu dan momen mabar yang tersimpan',
+      'Baterai ponsel tinggal 1% saat lagi main',
+      'Lupa menyimpan progress sebelum keluar game',
+      'Notifikasi error yang muncul tiba-tiba'
     ],
     answer: 0,
-    funFact: 'Setiap foto kecil dan suaramu selalu berhasil menenangkan hari yang penat.'
+    funFact: 'Walau masih lewat layar, kehadiranmu selalu berarti besar buat aku.'
   },
   {
-    q: 'Apa arti ulang tahunmu hari ini di Mila\'s Little Universe?',
+    q: 'Apa tujuan utama aku membuat halaman kecil ini untuk ulang tahunmu?',
     options: [
-      'Merayakan dirimu, mendoakan ketenanganmu, tanpa paksaan apa pun',
-      'Mengharuskan semua selesai dalam satu malam',
-      'Sekadar angka bertambah tanpa makna',
-      'Tugas tambahan yang bikin lelah'
+      'Merayakan dirimu dan meminta maaf dengan tulus tanpa menuntut apa pun',
+      'Memaksa semuanya selesai malam ini juga',
+      'Membela diri atas kesalahan kemarin',
+      'Menjadikannya sekadar pajangan kata'
     ],
     answer: 0,
-    funFact: 'Hari ini sepenuhnya tentang kamu merasa dihargai, aman, dan dirayakan.'
+    funFact: 'Kamu berhak mengambil waktumu sendiri — tidak ada paksaan sama sekali.'
   },
   {
-    q: 'Harapan paling manis untuk suatu hari nanti saat jarak tidak lagi memisahkan?',
+    q: 'Harapan paling jujur aku untuk suatu hari nanti adalah...',
     options: [
-      'Akhirnya bisa bertemu langsung, menyapa dengan senyum, dan ngobrol tanpa layar',
-      'Tetap diam-diaman di dua kota berbeda',
-      'Kehabisan topik obrolan',
-      'Salah jadwal terus'
+      'Bisa memperbaiki diri pelan-pelan sampai akhirnya benar-benar bertemu untuk pertama kalinya',
+      'Terus mengulang kesalahan yang sama',
+      'Menganggap jarak membuat perasaan tidak penting',
+      'Berhenti belajar menjadi lebih sabar'
     ],
     answer: 0,
-    funFact: 'Semoga suatu hari nanti dua cahaya kecil ini benar-benar bertemu di dunia nyata. ✨'
+    funFact: 'Semoga waktu berpihak pada niat baik dan proses yang tenang.'
   }
 ];
 
@@ -182,133 +185,139 @@ export const WISH_COLORS = [
 
 export const POEM_CONTENT = {
   eyebrow: 'Puisi Orisinal',
-  title: 'Sebait untuk Mila',
-  subtitle: 'Tentang dua cahaya di balik layar, sesal yang jujur, dan janji untuk mencintai dengan lebih tenang.',
+  title: 'Di Balik Layar, Untuk Mila',
+  subtitle: 'Empat bait sederhana tentang jarak yang belum selesai, sesal yang jujur, dan janji untuk lebih tenang.',
   stanzas: [
     [
-      'Kita belum pernah berdiri di bawah langit yang sama secara nyata,',
-      'hanya dua cahaya kecil yang saling menyapa lewat kaca dan suara.',
-      'Namun di antara malam-malam bermain dan tawa yang sederhana,',
-      'hadirmu diam-diam menjadi tempat paling teduh yang pernah ada.'
+      'Di antara kota yang belum saling menyapa,',
+      'kita mengenal hangat lewat layar dan suara.',
+      'Tak ada potret berdua di bawah langit yang sama,',
+      'hanya fotomu yang tenang dan malam game yang sederhana.'
     ],
     [
-      'Maaf, jika kemarin ada kata yang jatuh terlalu keras di hatimu,',
-      'nada tinggi yang tak seharusnya pernah singgah di harimu.',
-      'Tak ada alasan yang layak membela emosi yang sempat melukai,',
-      'selain jujur mengakui salah, dan belajar menundukkan ego diri.'
+      'Lalu kemarin aku kalah oleh emosiku sendiri,',
+      'membiarkan nada tinggi jatuh menjadi luka di hati.',
+      'Tak ada alasan yang pantas kujadikan pembelaan,',
+      'sebab kata yang kasar tak pernah pantas jadi jawaban.'
     ],
     [
-      'Di hari ulang tahunmu, aku tak meminta apa-apa selain melihatmu tenang,',
-      'dikelilingi doa baik, tawa ringan, dan pagi-pagi yang lapang.',
-      'Biarlah aku belajar mencintai dengan suara yang lebih pelan,',
-      'menjagamu dengan sabar — sampai suatu hari jarak tak lagi jadi halangan.'
+      'Di hari ulang tahunmu, aku datang membawa sesal yang pelan,',
+      'bukan untuk memaksa, bukan untuk menuntut jawaban.',
+      'Hanya ingin mendoakanmu sehat, lega, dan selalu aman,',
+      'serta berjanji belajar mencintai dengan suara yang lebih tenang.'
+    ],
+    [
+      'Jika waktu nanti memberi kesempatan kedua,',
+      'biarlah tindakanku yang menjawab semua doa.',
+      'Merawat jarak dengan sabar, tanpa lagi melukai,',
+      'sampai suatu hari kita benar-benar bisa berjumpa nanti.'
     ]
   ],
-  footer: '— Ditulis pelan-pelan, khusus untuk Mila'
+  footer: '— Ditulis dengan tulus oleh aku, untuk Mila'
 };
 
 export const INITIAL_WISHES = [
   {
     id: 'w-init-1',
-    author: 'Untuk Ketenanganmu',
-    relation: 'Doa Pertama',
-    message: 'Semoga tahun ini hatimu lebih sering merasa aman, damai, dan tidak lagi dibebani hal-hal yang membuatmu lelah.',
+    author: 'Doa #01',
+    relation: 'Ketenangan Hati',
+    message: 'Semoga tahun barumu dipenuhi hari-hari yang tenang, aman, dan jauh dari kata-kata yang membuatmu sedih.',
     color: '#ffe8f1',
-    likes: 14,
+    likes: 12,
     liked: false,
-    tilt: -1.8
+    tilt: -1.6
   },
   {
     id: 'w-init-2',
-    author: 'Untuk Kesehatanmu',
-    relation: 'Doa Kedua',
-    message: 'Jangan lupa istirahat cukup, makan teratur, dan jaga dirimu baik-baik. Semoga tubuh dan pikiranmu selalu sehat.',
+    author: 'Doa #02',
+    relation: 'Kesehatan',
+    message: 'Semoga kamu selalu sehat, tidur cukup, dan punya energi untuk menjalani hal-hal yang kamu sukai setiap hari.',
     color: '#fff5dc',
-    likes: 18,
+    likes: 15,
     liked: false,
     tilt: 1.4
   },
   {
     id: 'w-init-3',
-    author: 'Untuk Senyummu',
-    relation: 'Doa Ketiga',
-    message: 'Semoga hal-hal kecil yang kamu sukai — lagu lembut, game seru, atau kabar baik — selalu datang menghampirimu.',
+    author: 'Doa #03',
+    relation: 'Hal-Hal Kecil',
+    message: 'Semoga lagu yang kamu putar, game yang kamu mainkan, dan hari-hari biasamu selalu terasa ringan dan menyenangkan.',
     color: '#efe8ff',
-    likes: 16,
+    likes: 11,
     liked: false,
-    tilt: -1.2
+    tilt: -1.1
   },
   {
     id: 'w-init-4',
-    author: 'Untuk Langkahmu',
-    relation: 'Doa Keempat',
-    message: 'Semoga apa pun yang sedang kamu perjuangkan diam-diam hari ini dimudahkan jalannya dan berbuah manis pada waktunya.',
+    author: 'Doa #04',
+    relation: 'Langkah & Mimpi',
+    message: 'Apa pun yang sedang kamu kerjakan dan doakan diam-diam hari ini, semoga dimudahkan jalannya satu per satu.',
     color: '#e3f2ff',
-    likes: 12,
+    likes: 13,
     liked: false,
-    tilt: 1.9
+    tilt: 1.8
   },
   {
     id: 'w-init-5',
-    author: 'Untuk Kesembuhan',
-    relation: 'Doa Kelima',
-    message: 'Semoga luka dari kata-kata kemarin perlahan pulih. Kamu pantas selalu diperlakukan dengan lembut dan penuh hormat.',
+    author: 'Doa #05',
+    relation: 'Pemulihan',
+    message: 'Semoga rasa kecewa dan luka kemarin perlahan reda. Kamu selalu pantas diperlakukan dengan lembut dan dihormati.',
     color: '#ffede1',
-    likes: 21,
+    likes: 19,
     liked: false,
     tilt: -1.5
   },
   {
     id: 'w-init-6',
-    author: 'Untuk Hari Esok',
-    relation: 'Doa Keenam',
-    message: 'Selamat ulang tahun, Mila. Semoga setiap babak baru di hidupmu terasa lebih ramah dan penuh cahaya.',
+    author: 'Doa #06',
+    relation: 'Waktu yang Baik',
+    message: 'Selamat ulang tahun, Mila. Semoga dunia selalu berlaku lebih ramah padamu di usia yang baru ini.',
     color: '#e4f8f1',
-    likes: 15,
+    likes: 14,
     liked: false,
-    tilt: 1.1
+    tilt: 1.2
   }
 ];
 
 export const SURPRISE_CONTENT = {
   tapsRequired: 3,
-  lockedTitle: 'Satu Kejutan Terakhir',
-  lockedHint: 'Ketuk pita kotak kado sebanyak 3 kali untuk membuka pesan penutup & kupon kecil untukmu.',
+  lockedTitle: 'Satu Pesan Terakhir',
+  lockedHint: 'Ketuk pita kotak kado sebanyak 3 kali untuk membuka pesan penutup dan kupon kecil ini.',
   unlockedTitle: 'Selamat Ulang Tahun, Mila',
   unlockedSubtitle:
-    'Website ini hanyalah pengingat kecil. Perubahan yang sebenarnya tidak akan aku buktikan lewat kata-kata di layar, melainkan lewat sikap yang lebih tenang, sabar, dan konsisten setiap hari.',
+    'Niat baik yang aku tulis di seluruh halaman ini tidak akan aku berhenti hanya sebagai teks. Aku ingin membuktikannya lewat sikap yang lebih tenang, sabar, dan konsisten dari waktu ke waktu.',
   coupons: [
     {
       id: 'cp-mabar',
-      code: 'COUPON • 01',
+      code: 'KUPON • 01',
       emoji: '🎮',
-      title: 'Cozy Mabar Night',
-      desc: 'Kamu bebas pilih game dan jam mainnya. Janji main santai, penuh tawa, tanpa emosi.'
+      title: 'Mabar Santai Pilihanmu',
+      desc: 'Kamu yang pilih game dan waktunya. Aku janji main dengan santai, ramah, dan tanpa emosi sedikit pun.'
     },
     {
       id: 'cp-listen',
-      code: 'COUPON • 02',
+      code: 'KUPON • 02',
       emoji: '🎧',
-      title: 'Calm Listening Ear',
-      desc: 'Kapan pun kamu ingin bercerita atau didengarkan dengan tenang, aku siap mendengar tanpa memotong atau bernada tinggi.'
+      title: 'Pendengar yang Tenang',
+      desc: 'Kapan pun kamu ingin bercerita atau didengarkan lewat chat atau voice, aku akan menyimak dengan sabar.'
     },
     {
       id: 'cp-watch',
-      code: 'COUPON • 03',
+      code: 'KUPON • 03',
       emoji: '🍿',
-      title: 'Online Watch Party',
-      desc: 'Nonton film atau serial pilihanmu bareng lewat layar, lengkap dengan waktu santai tanpa gangguan.'
+      title: 'Nonton Bareng Online',
+      desc: 'Menonton film atau serial favoritmu bareng lewat layar, kapan pun kamu sedang ingin suasana santai.'
     },
     {
       id: 'cp-meet',
-      code: 'COUPON • 04',
-      emoji: '☕',
-      title: 'First Real-Life Meet (Someday)',
-      desc: 'Untuk suatu hari nanti ketika jarak akhirnya selesai — bertemu langsung, tersenyum, dan memulai kenangan nyata.'
+      code: 'KUPON • 04',
+      emoji: '✨',
+      title: 'Harapan Pertemuan Pertama',
+      desc: 'Untuk suatu hari nanti ketika jarak benar-benar selesai — sebuah awal yang baik di dunia nyata.'
     }
   ],
-  capsuleLabel: 'Janji Pelan-Pelan',
+  capsuleLabel: 'Komitmen Kecilku',
   capsuleQuote:
-    '“Perubahan bukan tentang kata-kata yang paling indah hari ini, tapi tentang bagaimana aku menjagamu agar selalu merasa aman dan dihargai di hari-hari berikutnya.”',
-  capsuleFooter: 'Terima kasih sudah membuka dunia kecil ini, Mila ✦'
+    '“Aku mungkin belum bisa menghapus salah kemarin dengan kata-kata di layar ini, tapi aku bisa membuktikan perubahan lewat cara aku memperlakukanmu mulai hari ini.”',
+  capsuleFooter: 'Terima kasih sudah mampir, Mila ✦'
 };

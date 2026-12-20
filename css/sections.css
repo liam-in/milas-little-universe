@@ -300,11 +300,46 @@
   color: #fff;
 }
 
-.memories-grid {
+.gallery-group {
+  margin-bottom: 42px;
+}
+
+.gallery-group:last-child {
+  margin-bottom: 0;
+}
+
+.gallery-group-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 20px;
+  padding-left: 4px;
+}
+
+.gallery-group-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  font-weight: 600;
+  color: var(--section-ink);
+}
+
+.gallery-group-header p {
+  font-size: var(--text-sm);
+  color: var(--section-ink-muted);
+}
+
+.memories-grid--solo {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px 26px;
-  padding: 12px 6px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 22px;
+  padding: 10px 4px;
+}
+
+.memories-grid--mabar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 26px;
+  padding: 10px 4px;
 }
 
 .memories-grid .polaroid {
@@ -1708,7 +1743,8 @@
     min-height: 360px;
   }
   .destinations-grid,
-  .memories-grid,
+  .memories-grid--solo,
+  .memories-grid--mabar,
   .wishes-wall,
   .letter-polaroids-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1720,17 +1756,22 @@
 
 @media (max-width: 640px) {
   .destinations-grid,
-  .memories-grid,
+  .memories-grid--solo,
+  .memories-grid--mabar,
   .wishes-wall,
   .letter-polaroids-grid,
   .coupons-grid,
   .composer-grid {
     grid-template-columns: 1fr;
   }
-  .memories-grid {
-    max-width: 340px;
+  .memories-grid--solo {
+    max-width: 330px;
     margin: 0 auto;
-    gap: 30px;
+    gap: 28px;
+  }
+  .memories-grid--mabar {
+    max-width: 100%;
+    gap: 22px;
   }
   .memories-toolbar {
     border-radius: 20px;
