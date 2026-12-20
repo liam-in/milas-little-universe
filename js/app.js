@@ -7,13 +7,15 @@
 import {
   SITE_CONFIG,
   NAV_ITEMS,
+  INTRO_CONTENT,
   WELCOME_CONTENT,
   LETTER_CONTENT,
   WISH_CONTENT,
   WISH_COLORS,
   POEM_CONTENT,
   INITIAL_WISHES,
-  SURPRISE_CONTENT
+  SURPRISE_CONTENT,
+  SECRET_CONTENT
 } from '../data/content.js';
 import { GALLERIES, MEMORY_FILTERS } from '../data/galleries.js';
 import { AudioPlayerEngine } from './audio-player.js';
@@ -34,6 +36,7 @@ let activeView = 'welcome';
 let letterOpened = false;
 let micStream = null;
 let micAudioCtx = null;
+let secretTimer = null;
 
 /* ==========================================================================
    Helpers
@@ -88,8 +91,38 @@ function stopMicListener() {
   }
 }
 
-function footerHTML() {
+function stopSecretTimer() {
+  if (secretTimer) {
+    clearInterval(secretTimer);
+    secretTimer = null;
+  }
+}
+
+const STORY_FLOW_LABELS = {
+  welcome: 'Lanjut ke Foto & Mabar',
+  memories: 'Lanjut ke Surat Untukmu',
+  letter: 'Lanjut ke Make a Wish',
+  wish: 'Lanjut ke Little Games',
+  games: 'Lanjut ke Doa & Puisi',
+  wishes: 'Lanjut ke Penutup Kecil',
+  surprise: 'Lanjut ke Menu Rahasia'
+};
+
+function footerHTML(viewId = activeView) {
+  const idx = VALID_VIEWS.indexOf(viewId);
+  const nextId = idx >= 0 && idx < VALID_VIEWS.length - 1 ? VALID_VIEWS[idx + 1] : null;
+  const nextBtn = nextId
+    ? `<div class="story-next-wrap">
+         <span class="story-step-pill">Bagian ${idx + 1} / ${VALID_VIEWS.length}</span>
+         <a href="#${nextId}" class="btn btn-primary story-next-btn">${STORY_FLOW_LABELS[viewId] || 'Lanjut'} →</a>
+       </div>`
+    : `<div class="story-next-wrap">
+         <span class="story-step-pill">Bagian ${VALID_VIEWS.length} / ${VALID_VIEWS.length} • Selesai</span>
+         <a href="#welcome" class="btn btn-soft story-next-btn">↺ Kembali ke Awal</a>
+       </div>`;
+
   return `
+    ${nextBtn}
     <footer class="universe-footer">
       <p>${SITE_CONFIG.siteTitle} • ${SITE_CONFIG.tagline}</p>
       <p class="hand-sign">${SITE_CONFIG.madeBy}</p>
@@ -172,6 +205,7 @@ function navigateTo(viewId, updateHash = true) {
 
   cleanupGames();
   stopMicListener();
+  stopSecretTimer();
 
   activeView = next;
   document.body.dataset.section = next;
@@ -197,13 +231,17 @@ function navigateTo(viewId, updateHash = true) {
       break;
     case 'games':
       mountGamesView(root, showToast);
-      root.insertAdjacentHTML('beforeend', footerHTML());
+      root.insertAdjacentHTML('beforeend', footerHTML('games'));
       break;
     case 'wishes':
       renderWishes(root);
+      showToast('♪ Memutar: What If I Call (Merry Christmas, i miss you)');
       break;
     case 'surprise':
       renderSurprise(root);
+      break;
+    case 'secret':
+      renderSecret(root);
       break;
   }
 
@@ -1169,13 +1207,157 @@ function downloadKeepsakeCard() {
 }
 
 /* ==========================================================================
-   Bootstrap
+   8. SECRET VIDEO VAULT (Countdown to 26 Desember 2026)
    ========================================================================== */
+function renderSecret(root) {
+  const S = SECRET_CONTENT;
+  const targetMs = new Date(S.unlockAtISO).getTime();
+
+  const isUnlocked = () => Date.now() >= targetMs;
+
+  const draw = () => {
+    stopSecretTimer();
+
+    if (isUnlocked()) {
+      root.innerHTML = `
+        <section class="view-panel">
+          <div class="section-header">
+            <div class="section-eyebrow">${S.unlockedEyebrow}</div>
+            <h1 class="section-title">${S.unlockedTitle}</h1>
+            <p class="section-subtitle">${S.unlockedDesc}</p>
+            <div class="header-mascot-slot">
+              ${renderMascot('reunion', 'Selamat ulang tahun, Mila ✦')}
+            </div>
+          </div>
+
+          <div class="glass-card secret-vault-card">
+            <div class="secret-video-frame" id="secret-video-frame">
+              <video id="secret-video" controls playsinline preload="metadata" src="${S.videoSrc}"></video>
+              <div class="secret-video-fallback" id="secret-video-fallback" style="display:none;">
+                <span style="font-size:2.6rem;" aria-hidden="true">🎬</span>
+                <h3 class="font-display" style="font-size:1.75rem;">Ruang Video Siap Diisi</h3>
+                <p>${S.missingVideoHint}</p>
+              </div>
+            </div>
+          </div>
+          ${footerHTML('secret')}
+        </section>
+      `;
+
+      const video = root.querySelector('#secret-video');
+      const fallback = root.querySelector('#secret-video-fallback');
+      video?.addEventListener('error', () => {
+        if (video) video.style.display = 'none';
+        if (fallback) fallback.style.display = 'flex';
+      });
+      return;
+    }
+
+    root.innerHTML = `
+      <section class="view-panel">
+        <div class="section-header">
+          <div class="section-eyebrow">${S.lockedEyebrow}</div>
+          <h1 class="section-title">Secret <em>Video</em></h1>
+          <p class="section-subtitle">${S.lockedDesc}</p>
+        </div>
+
+        <div class="glass-card secret-vault-card secret-locked">
+          <div class="secret-lock-badge" aria-hidden="true">🔒</div>
+          <h2 class="font-display" style="font-size:clamp(1.65rem,3vw,2.2rem);margin-bottom:8px;">
+            ${S.lockedTitle}
+          </h2>
+          <p style="font-size:0.9rem;color:var(--section-ink-muted);margin-bottom:22px;">
+            Terbuka otomatis pada <strong>${S.unlockDateLabel}</strong> (00:00 WIB)
+          </p>
+
+          <div class="countdown-grid" id="secret-countdown" role="timer" aria-live="polite">
+            <div class="countdown-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+            <div class="countdown-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+            <div class="countdown-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+            <div class="countdown-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+          </div>
+
+          <div class="header-mascot-slot" style="margin-top:26px;">
+            ${renderMascot('wish', 'Ditunggu sampai 26 Des 2026 ya ✦')}
+          </div>
+          <p style="font-size:0.78rem;color:var(--section-ink-muted);margin-top:14px;">
+            *Video disimpan di <code>${S.videoSrc}</code> dan hanya terbuka tepat saat hari ulang tahunmu.
+          </p>
+        </div>
+        ${footerHTML('secret')}
+      </section>
+    `;
+
+    const tick = () => {
+      const diff = targetMs - Date.now();
+      if (diff <= 0) {
+        draw();
+        confettiBurst();
+        launchFireworks(4800);
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      const elD = root.querySelector('#cd-days');
+      const elH = root.querySelector('#cd-hours');
+      const elM = root.querySelector('#cd-mins');
+      const elS = root.querySelector('#cd-secs');
+      if (elD) elD.textContent = String(d).padStart(2, '0');
+      if (elH) elH.textContent = String(h).padStart(2, '0');
+      if (elM) elM.textContent = String(m).padStart(2, '0');
+      if (elS) elS.textContent = String(s).padStart(2, '0');
+    };
+
+    tick();
+    secretTimer = setInterval(tick, 1000);
+  };
+
+  draw();
+}
+
+/* ==========================================================================
+   Bootstrap & Animated Intro Curtain
+   ========================================================================== */
+function initIntroCurtain() {
+  const curtain = document.getElementById('intro-curtain');
+  const enterBtn = document.getElementById('intro-enter-btn');
+  const mascotSlot = document.getElementById('intro-mascot-slot');
+  if (!curtain || !enterBtn) return;
+
+  if (mascotSlot) {
+    mascotSlot.innerHTML = renderMascot('wave', '');
+  }
+  const ey = document.getElementById('intro-eyebrow');
+  const tt = document.getElementById('intro-title');
+  const sb = document.getElementById('intro-subtitle');
+  if (ey) ey.textContent = INTRO_CONTENT.eyebrow;
+  if (tt) tt.textContent = INTRO_CONTENT.title;
+  if (sb) sb.textContent = INTRO_CONTENT.subtitle;
+  enterBtn.textContent = INTRO_CONTENT.buttonLabel;
+
+  document.body.style.overflow = 'hidden';
+
+  enterBtn.addEventListener('click', () => {
+    curtain.classList.add('is-leaving');
+    document.body.style.overflow = '';
+    if (audioPlayer) {
+      audioPlayer.play();
+    }
+    confettiBurst(window.innerWidth * 0.5, window.innerHeight * 0.42, 48);
+    setTimeout(() => {
+      curtain.remove();
+    }, 520);
+  });
+}
+
 function init() {
   buildNavigation();
   initEffects();
   initLightbox();
   audioPlayer = new AudioPlayerEngine();
+  initIntroCurtain();
 
   window.addEventListener('hashchange', () => {
     navigateTo(getRouteFromHash(), false);

@@ -1726,6 +1726,200 @@
   50% { opacity: 1; }
 }
 
+/* ==========================================================================
+   9. ANIMATED INTRO CURTAIN, STORY-FLOW NAVIGATION & SECRET VIDEO VAULT
+   ========================================================================== */
+.intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(circle at 20% 18%, rgba(246, 193, 213, 0.55), transparent 46%),
+              radial-gradient(circle at 82% 80%, rgba(215, 204, 248, 0.62), transparent 50%),
+              linear-gradient(145deg, #fff6f2 0%, #f9e4ef 52%, #e8e1fb 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: opacity 480ms var(--ease-dreamy), transform 480ms var(--ease-dreamy);
+}
+
+.intro-curtain.is-leaving {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.intro-card {
+  width: min(500px, 100%);
+  padding: clamp(28px, 5vw, 44px) clamp(22px, 4vw, 38px);
+  border-radius: 32px;
+  background: rgba(255, 252, 248, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 28px 70px rgba(72, 48, 96, 0.16);
+  text-align: center;
+  animation: popIn 620ms var(--ease-dreamy) both;
+}
+
+.intro-stars {
+  font-size: 1.1rem;
+  color: var(--gold-deep);
+  letter-spacing: 0.2em;
+  margin-bottom: 10px;
+  animation: pulseSoft 2.4s ease-in-out infinite;
+}
+
+.intro-mascot {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.intro-eyebrow {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c86c93;
+  margin-bottom: 10px;
+}
+
+.intro-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5.5vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1.08;
+  color: #3a2748;
+  margin-bottom: 12px;
+}
+
+.intro-subtitle {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #675678;
+  max-width: 40ch;
+  margin: 0 auto 26px;
+}
+
+.intro-enter-btn {
+  padding: 14px 28px;
+  font-size: 0.94rem;
+}
+
+/* Sequential Story-Flow Button */
+.story-next-wrap {
+  margin-top: 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.story-step-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--section-ink-muted);
+  opacity: 0.85;
+}
+
+.story-next-btn {
+  padding: 13px 26px;
+  animation: gentleFloat 4.2s ease-in-out infinite;
+}
+
+/* Secret Video Vault & Countdown */
+.secret-vault-card {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(26px, 4.5vw, 44px) clamp(20px, 4vw, 36px);
+  text-align: center;
+}
+
+.secret-lock-badge {
+  width: 74px;
+  height: 74px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  background: radial-gradient(circle at 35% 30%, rgba(243, 206, 131, 0.35), rgba(215, 204, 248, 0.16));
+  border: 1.5px solid rgba(243, 206, 131, 0.45);
+  box-shadow: 0 0 28px rgba(243, 206, 131, 0.24);
+  animation: pulseSoft 2.6s ease-in-out infinite;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.countdown-box {
+  padding: 16px 8px;
+  border-radius: 18px;
+  background: rgba(255, 248, 240, 0.1);
+  border: 1px solid rgba(243, 206, 131, 0.34);
+  box-shadow: 0 8px 20px rgba(10, 5, 24, 0.24);
+}
+
+.countdown-box strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-box span {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--section-ink-muted);
+}
+
+.secret-video-frame {
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(18, 12, 30, 0.65);
+  border: 1px solid rgba(243, 206, 131, 0.32);
+}
+
+.secret-video-frame video {
+  width: 100%;
+  max-height: 70vh;
+  display: block;
+  background: #120c1e;
+}
+
+.secret-video-fallback {
+  min-height: 240px;
+  padding: 34px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--section-ink);
+}
+
+.secret-video-fallback p {
+  font-size: 0.9rem;
+  color: var(--section-ink-muted);
+  max-width: 44ch;
+}
+
 /* ---------- Responsive Section Layouts ---------- */
 @media (max-width: 980px) {
   .hero-grid {

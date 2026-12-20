@@ -4,7 +4,13 @@
  * when MP3 files are not yet added to assets/audio/.
  */
 
-import { PLAYLISTS, PLAYLIST_ORDER } from '../data/playlists.js';
+import {
+  PLAYLISTS,
+  PLAYLIST_ORDER,
+  DEFAULT_PLAYLIST_ID,
+  DEFAULT_TRACK_INDEX,
+  SECTION_FORCED_TRACK
+} from '../data/playlists.js';
 
 const STORAGE_KEY = 'mila_universe_audio_prefs';
 
@@ -32,10 +38,10 @@ export class AudioPlayerEngine {
     this.audio.preload = 'metadata';
 
     this.prefs = this.loadPrefs();
-    this.activePlaylistId = 'welcome';
-    this.activeTrackIndex = 0;
+    this.activePlaylistId = DEFAULT_PLAYLIST_ID || PLAYLIST_ORDER[0];
+    this.activeTrackIndex = DEFAULT_TRACK_INDEX || 0;
     this.isPlaying = false;
-    this.isDemoMode = true;
+    this.isDemoMode = false;
     this.demoElapsed = 0;
     this.demoDuration = 176;
     this.demoInterval = null;
@@ -47,7 +53,7 @@ export class AudioPlayerEngine {
     this.el = {};
     this.bindDOM();
     this.applyVolume(this.prefs.volume);
-    this.loadTrack(this.activePlaylistId, 0, false);
+    this.loadTrack(this.activePlaylistId, this.activeTrackIndex, false);
     this.renderTabs();
     this.renderTrackList();
     this.syncToggleButtons();
@@ -264,7 +270,7 @@ export class AudioPlayerEngine {
   }
 
   loadTrack(playlistId, index = 0, autoPlay = false) {
-    const playlist = PLAYLISTS[playlistId] || PLAYLISTS.welcome;
+    const playlist = PLAYLISTS[playlistId] || PLAYLISTS[DEFAULT_PLAYLIST_ID] || PLAYLISTS[PLAYLIST_ORDER[0]];
     const tracks = playlist.tracks || [];
     if (!tracks.length) return;
 
@@ -363,8 +369,17 @@ export class AudioPlayerEngine {
   }
 
   onSectionChange(sectionId) {
-    if (!PLAYLISTS[sectionId]) return;
-    if (this.prefs.autoSwitch && sectionId !== this.activePlaylistId) {
+    const forced = SECTION_FORCED_TRACK?.[sectionId];
+    if (forced) {
+      if (
+        this.activePlaylistId !== forced.playlistId ||
+        this.activeTrackIndex !== forced.trackIndex
+      ) {
+        this.loadTrack(forced.playlistId, forced.trackIndex, this.isPlaying);
+      }
+      return;
+    }
+    if (PLAYLISTS[sectionId] && this.prefs.autoSwitch && sectionId !== this.activePlaylistId) {
       this.loadTrack(sectionId, 0, this.isPlaying);
     }
   }
@@ -398,6 +413,11 @@ export class AudioPlayerEngine {
 
   renderTabs() {
     if (!this.el.tabs) return;
+    if (PLAYLIST_ORDER.length <= 1) {
+      this.el.tabs.style.display = 'none';
+      return;
+    }
+    this.el.tabs.style.display = 'flex';
     this.el.tabs.innerHTML = PLAYLIST_ORDER.map((id) => {
       const pl = PLAYLISTS[id];
       const active = id === this.activePlaylistId ? 'is-active' : '';

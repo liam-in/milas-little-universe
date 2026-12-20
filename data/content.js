@@ -25,8 +25,33 @@ export const NAV_ITEMS = [
   { id: 'wish', label: 'Make a Wish', short: 'Doa', emoji: '🎂' },
   { id: 'games', label: 'Little Games', short: 'Games', emoji: '🕹️' },
   { id: 'wishes', label: 'Doa & Puisi', short: 'Puisi', emoji: '🏮' },
-  { id: 'surprise', label: 'Penutup Kecil', short: 'Kado', emoji: '🌙' }
+  { id: 'surprise', label: 'Penutup Kecil', short: 'Kado', emoji: '🌙' },
+  { id: 'secret', label: 'Secret', short: 'Secret', emoji: '🔒' }
 ];
+
+export const INTRO_CONTENT = {
+  eyebrow: '✦ Sebuah Hadiah Kecil',
+  title: 'Halo, Mila…',
+  subtitle:
+    'Aku membuat ruang kecil ini khusus untukmu — pelan-pelan saja membukanya, biar musiknya ikut menemani dari awal sampai akhir.',
+  buttonLabel: 'Masuk ke Ruang Kecil Ini ✦'
+};
+
+export const SECRET_CONTENT = {
+  unlockAtISO: '2026-12-26T00:00:00+07:00',
+  unlockDateLabel: '26 Desember 2026',
+  videoSrc: 'assets/video/secret-birthday.mp4',
+  lockedEyebrow: '✦ Menu Rahasia • Terkunci',
+  lockedTitle: 'Video Khusus untuk Hari Ulang Tahunmu',
+  lockedDesc:
+    'Aku menyimpan satu video kecil khusus untukmu di sini. Kunci ini akan terbuka otomatis tepat saat hari ulang tahunmu tiba pada 26 Desember 2026.',
+  unlockedEyebrow: '✦ Selamat Ulang Tahun, Mila!',
+  unlockedTitle: 'Video Khusus Untukmu',
+  unlockedDesc:
+    'Akhirnya hari yang ditunggu tiba. Terima kasih sudah sabar menunggu sampai 26 Desember 2026 — putar videonya pelan-pelan ya.',
+  missingVideoHint:
+    'Slot video siap! Upload file MP4 kamu ke assets/video/secret-birthday.mp4 agar otomatis tampil di sini.'
+};
 
 export const WELCOME_CONTENT = {
   badge: 'Selamat Ulang Tahun, Mila ✦',
@@ -81,6 +106,13 @@ export const WELCOME_CONTENT = {
       title: 'One Last Surprise',
       desc: 'Pesan penutup singkat: bahwa perubahan tidak akan kubuktikan lewat web ini, tapi lewat sikap nyata sehari-hari.',
       glow: 'rgba(240, 194, 180, 0.42)'
+    },
+    {
+      id: 'secret',
+      icon: '🔒',
+      title: 'Secret Video Vault',
+      desc: 'Satu ruang rahasia berisi video khusus yang akan terbuka tepat pada 26 Desember 2026.',
+      glow: 'rgba(215, 204, 248, 0.46)'
     }
   ]
 };

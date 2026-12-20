@@ -199,3 +199,25 @@ body[data-section="surprise"] {
   --shadow-md: 0 24px 56px rgba(10, 5, 20, 0.44);
   --is-dark: 1;
 }
+
+/* 8. Secret Video Vault — Velvet Starlight Night & Champagne Gold */
+body[data-section="secret"] {
+  --section-bg-a: #1c152b;
+  --section-bg-b: #2e2146;
+  --section-bg-c: #432c59;
+  --section-orb-1: rgba(215, 204, 248, 0.28);
+  --section-orb-2: rgba(243, 206, 131, 0.22);
+  --section-orb-3: rgba(246, 193, 213, 0.2);
+  --section-accent: #f3ce83;
+  --section-accent-soft: rgba(243, 206, 131, 0.2);
+  --section-accent-2: #e6b8d8;
+  --section-ink: #fff8f2;
+  --section-ink-muted: #dacce9;
+  --surface-glass: rgba(42, 30, 64, 0.66);
+  --surface-glass-strong: rgba(31, 22, 50, 0.9);
+  --surface-border: rgba(255, 236, 204, 0.24);
+  --surface-border-subtle: rgba(255, 236, 204, 0.14);
+  --shadow-sm: 0 12px 30px rgba(10, 5, 20, 0.36);
+  --shadow-md: 0 24px 56px rgba(10, 5, 20, 0.46);
+  --is-dark: 1;
+}
