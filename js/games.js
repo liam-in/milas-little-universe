@@ -171,7 +171,7 @@ function mountMemoryGame(arena, notify) {
       </div>
       <div class="memory-grid" id="mem-grid"></div>
       <p style="text-align:center;font-size:0.82rem;color:var(--section-ink-muted);margin-top:16px;">
-        Cocokkan 8 pasangan ikon cozy game night! Opsional: ganti ikon dengan <code>mila-XX.jpg</code> / <code>mabar-XX.jpg</code> di <code>data/galleries.js</code>.
+        Cocokkan semua 8 pasangan foto &amp; momen mabar dengan santai.
       </p>
     `;
 

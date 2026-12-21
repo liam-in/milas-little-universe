@@ -21,15 +21,7 @@ function escapeHtml(str = '') {
 }
 
 function getSlotLabel(item) {
-  const isMabar = item.category === 'game-nights';
-  const defaultPath = isMabar
-    ? 'assets/photos/memories/mabar-01.jpg'
-    : 'assets/photos/memories/mila-01.jpg';
-  const path = item.slotPath || defaultPath;
-  const tag = isMabar
-    ? `Slot Screenshot ${item.date || 'Mabar #01'}`
-    : `Slot Foto ${item.date || 'Mila #01'}`;
-  return `[${tag} — ${path}]`;
+  return item.category === 'game-nights' ? '🎮 Momen Mabar' : '✦ Momen untuk Mila';
 }
 
 function buildPlaceholderHTML(item) {

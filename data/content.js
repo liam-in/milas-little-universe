@@ -50,7 +50,7 @@ export const SECRET_CONTENT = {
   unlockedDesc:
     'Akhirnya hari yang ditunggu tiba. Terima kasih sudah sabar menunggu sampai 26 Desember 2026 — putar videonya pelan-pelan ya.',
   missingVideoHint:
-    'Slot video siap! Upload file MP4 kamu ke assets/video/secret-birthday.mp4 agar otomatis tampil di sini.'
+    'Video spesial sedang disiapkan untukmu — coba muat ulang sebentar lagi ya.'
 };
 
 export const WELCOME_CONTENT = {

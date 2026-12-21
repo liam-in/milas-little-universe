@@ -416,14 +416,14 @@ function renderMemories(root) {
     } else if (activeFilter === 'her-moments') {
       renderSubsection(
         '✦ Her Daily Moments',
-        'Foto solo Mila sehari-hari (slot assets/photos/memories/mila-XX.jpg).',
+        'Potret keseharianmu yang selalu terasa hangat dan menenangkan.',
         getFiltered(),
         'memories-grid memories-grid--solo'
       );
     } else {
       renderSubsection(
         '🎮 Game Night Screenshots',
-        'Screenshot momen mabar online kita (slot assets/photos/memories/mabar-XX.jpg).',
+        'Tangkapan layar malam mabar online kita yang penuh tawa.',
         getFiltered(),
         'memories-grid memories-grid--mabar'
       );
@@ -643,7 +643,7 @@ function renderWish(root) {
 
         <div class="glass-card wish-form-card">
           <h3>Simpan Harapanmu</h3>
-          <p>Tulis harapanmu untuk tahun ini. Catatan ini tersimpan aman secara lokal di browser milikmu sendiri.</p>
+          <p>Tulis harapan terbaikmu untuk tahun ini — simpan pelan-pelan di sini.</p>
           <form id="cake-wish-form">
             <textarea
               class="wish-textarea"
@@ -1326,9 +1326,9 @@ function renderSecret(root) {
         setEffectsPaused(false);
         if (video) video.style.display = 'none';
         if (fallback) fallback.style.display = 'flex';
-        if (statusEl) statusEl.textContent = '⚠ Gagal memuat video — pastikan file MP4 H.264/AAC sudah ada & ter-push.';
+        if (statusEl) statusEl.textContent = '';
         if (errorText) {
-          errorText.textContent = `${S.missingVideoHint} Jika file sudah ada tetapi tidak berputar di browser, pastikan formatnya MP4 (codec H.264 + AAC).`;
+          errorText.textContent = S.missingVideoHint;
         }
       });
       return;

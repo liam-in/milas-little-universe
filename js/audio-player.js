@@ -301,7 +301,7 @@ export class AudioPlayerEngine {
 
     if (track.src) {
       this.isDemoMode = false;
-      this.el.modeTag.textContent = 'MP3';
+      this.el.modeTag.textContent = '♪';
       this.audio.src = track.src;
       this.audio.load();
       this.updateProgressUI(0, track.durationSec || 0);
