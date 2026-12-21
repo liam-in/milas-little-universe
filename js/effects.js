@@ -23,6 +23,8 @@ let fireworksActiveUntil = 0;
 let ambientRaf = null;
 let fxRaf = null;
 let lastShootingSpawn = 0;
+let effectsPaused = false;
+let lastFrameTime = 0;
 
 const SECTION_PARTICLE_COLORS = {
   welcome: ['#f6c1d5', '#e8c478', '#d7ccf8', '#ffffff'],
@@ -31,7 +33,8 @@ const SECTION_PARTICLE_COLORS = {
   wish: ['#ffe6a8', '#fff8e8', '#e6d8ff', '#f8c8dc'],
   games: ['#8fc4f0', '#f6b8d3', '#a6e3d3', '#f5d487'],
   wishes: ['#9ecaf0', '#ffc9ab', '#d7ccf8', '#fff5dc'],
-  surprise: ['#f7d996', '#f2b8ad', '#d7ccf8', '#ffffff']
+  surprise: ['#f7d996', '#f2b8ad', '#d7ccf8', '#ffffff'],
+  secret: ['#f8e0a2', '#e0d0ff', '#f6c1d5', '#ffffff']
 };
 
 const CONFETTI_COLORS = [
@@ -46,7 +49,7 @@ const CONFETTI_COLORS = [
 ];
 
 function resizeCanvases() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   width = window.innerWidth;
   height = window.innerHeight;
 
@@ -64,21 +67,21 @@ function resizeCanvases() {
 }
 
 function seedAmbientParticles() {
-  const isDark = currentSection === 'wish' || currentSection === 'surprise';
-  const count = Math.min(Math.floor((width * height) / 18000), isDark ? 88 : 54);
+  const isDark = currentSection === 'wish' || currentSection === 'surprise' || currentSection === 'secret';
+  const count = Math.min(Math.floor((width * height) / 26000), isDark ? 64 : 38);
   const colors = SECTION_PARTICLE_COLORS[currentSection] || SECTION_PARTICLE_COLORS.welcome;
 
-  ambientParticles = Array.from({ length: Math.max(count, 26) }, () => ({
+  ambientParticles = Array.from({ length: Math.max(count, 20) }, () => ({
     x: Math.random() * width,
     y: Math.random() * height,
-    r: isDark ? Math.random() * 2.1 + 0.7 : Math.random() * 2.8 + 1.1,
-    vx: (Math.random() - 0.5) * (currentSection === 'games' ? 0.35 : 0.16),
-    vy: (Math.random() - 0.5) * (currentSection === 'games' ? 0.35 : 0.18) - 0.05,
-    alpha: Math.random() * 0.6 + 0.25,
+    r: isDark ? Math.random() * 2.0 + 0.7 : Math.random() * 2.4 + 1.0,
+    vx: (Math.random() - 0.5) * (currentSection === 'games' ? 0.3 : 0.14),
+    vy: (Math.random() - 0.5) * (currentSection === 'games' ? 0.3 : 0.15) - 0.04,
+    alpha: Math.random() * 0.58 + 0.25,
     phase: Math.random() * Math.PI * 2,
-    speed: Math.random() * 0.025 + 0.01,
+    speed: Math.random() * 0.028 + 0.012,
     color: colors[Math.floor(Math.random() * colors.length)],
-    shape: Math.random() > 0.74 ? 'star' : 'dot'
+    shape: Math.random() > 0.72 ? 'star' : 'dot'
   }));
 }
 
@@ -97,11 +100,21 @@ function drawFourPointStar(ctx, x, y, size) {
 }
 
 function renderAmbient(now) {
-  if (!ambientCtx) return;
-  ambientCtx.clearRect(0, 0, width, height);
+  if (!ambientCtx || effectsPaused || document.hidden) {
+    ambientRaf = null;
+    return;
+  }
 
-  const isDark = currentSection === 'wish' || currentSection === 'surprise';
   const reduced = prefersReduced();
+  // Smooth ~30fps cap for calm ambient stars — noticeably lighter on CPU/GPU
+  if (!reduced && now - lastFrameTime < 32) {
+    ambientRaf = requestAnimationFrame(renderAmbient);
+    return;
+  }
+  lastFrameTime = now;
+
+  ambientCtx.clearRect(0, 0, width, height);
+  const isDark = currentSection === 'wish' || currentSection === 'surprise' || currentSection === 'secret';
 
   for (const p of ambientParticles) {
     if (!reduced) {
@@ -115,7 +128,6 @@ function renderAmbient(now) {
     }
 
     const twinkle = reduced ? 0.65 : 0.45 + 0.55 * Math.sin(p.phase);
-    ambientCtx.save();
     ambientCtx.globalAlpha = Math.max(0.08, p.alpha * twinkle);
     ambientCtx.fillStyle = p.color;
     if (p.shape === 'star') {
@@ -125,18 +137,18 @@ function renderAmbient(now) {
       ambientCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ambientCtx.fill();
     }
-    ambientCtx.restore();
   }
+  ambientCtx.globalAlpha = 1;
 
-  // Occasional shooting stars on Surprise & Wish twilight views
+  // Occasional shooting stars on twilight views
   if (isDark && !reduced) {
-    if (now - lastShootingSpawn > 3600 + Math.random() * 2400) {
+    if (now - lastShootingSpawn > 3800 + Math.random() * 2600) {
       lastShootingSpawn = now;
       shootingStars.push({
         x: Math.random() * width * 0.75,
         y: Math.random() * height * 0.35,
-        vx: 7.5 + Math.random() * 3.5,
-        vy: 3.1 + Math.random() * 1.8,
+        vx: 9.2 + Math.random() * 3.8,
+        vy: 3.8 + Math.random() * 1.8,
         life: 1,
         len: 75 + Math.random() * 45
       });
@@ -146,7 +158,7 @@ function renderAmbient(now) {
     for (const s of shootingStars) {
       s.x += s.vx;
       s.y += s.vy;
-      s.life *= 0.962;
+      s.life *= 0.945;
 
       const grad = ambientCtx.createLinearGradient(
         s.x,
@@ -281,7 +293,22 @@ export function initEffects() {
 
   resizeCanvases();
   window.addEventListener('resize', resizeCanvases, { passive: true });
-  renderAmbient(performance.now());
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !effectsPaused && !prefersReduced() && !ambientRaf) {
+      ambientRaf = requestAnimationFrame(renderAmbient);
+    }
+  });
+  ambientRaf = requestAnimationFrame(renderAmbient);
+}
+
+export function setEffectsPaused(paused) {
+  effectsPaused = Boolean(paused);
+  if (effectsPaused && ambientRaf) {
+    cancelAnimationFrame(ambientRaf);
+    ambientRaf = null;
+  } else if (!effectsPaused && !prefersReduced() && !ambientRaf && ambientCtx) {
+    ambientRaf = requestAnimationFrame(renderAmbient);
+  }
 }
 
 export function setEffectsTheme(sectionId) {

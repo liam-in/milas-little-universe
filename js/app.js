@@ -20,7 +20,7 @@ import {
 import { GALLERIES, MEMORY_FILTERS } from '../data/galleries.js';
 import { AudioPlayerEngine } from './audio-player.js';
 import { initLightbox, openLightbox, createPolaroidElement } from './gallery.js';
-import { initEffects, setEffectsTheme, confettiBurst, launchFireworks } from './effects.js';
+import { initEffects, setEffectsTheme, setEffectsPaused, confettiBurst, launchFireworks } from './effects.js';
 import { mountGamesView, cleanupGames } from './games.js';
 import { renderMascot } from './mascots.js';
 
@@ -192,8 +192,17 @@ function updateActiveNav(viewId) {
    Router
    ========================================================================== */
 function getRouteFromHash() {
-  const raw = window.location.hash.replace('#', '').trim().toLowerCase();
-  return VALID_VIEWS.includes(raw) ? raw : 'welcome';
+  const hashPath = window.location.hash.replace('#', '').split('?')[0].trim().toLowerCase();
+  return VALID_VIEWS.includes(hashPath) ? hashPath : 'welcome';
+}
+
+function isOwnerPreviewMode() {
+  const searchParams = new URLSearchParams(window.location.search);
+  const hashQuery = window.location.hash.includes('?')
+    ? window.location.hash.split('?')[1]
+    : '';
+  const hashParams = new URLSearchParams(hashQuery);
+  return searchParams.get('preview') === '1' || hashParams.get('preview') === '1';
 }
 
 function navigateTo(viewId, updateHash = true) {
@@ -206,6 +215,7 @@ function navigateTo(viewId, updateHash = true) {
   cleanupGames();
   stopMicListener();
   stopSecretTimer();
+  setEffectsPaused(false);
 
   activeView = next;
   document.body.dataset.section = next;
@@ -1212,33 +1222,53 @@ function downloadKeepsakeCard() {
 function renderSecret(root) {
   const S = SECRET_CONTENT;
   const targetMs = new Date(S.unlockAtISO).getTime();
+  let previewUnlocked = isOwnerPreviewMode();
+  let lockTaps = 0;
 
-  const isUnlocked = () => Date.now() >= targetMs;
+  const isUnlocked = () => previewUnlocked || Date.now() >= targetMs;
+
+  const formatVideoTime = (sec) => {
+    if (!Number.isFinite(sec) || sec <= 0) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${String(s).padStart(2, '0')}`;
+  };
 
   const draw = () => {
     stopSecretTimer();
+    setEffectsPaused(false);
 
     if (isUnlocked()) {
+      const isPreviewOnly = previewUnlocked && Date.now() < targetMs;
       root.innerHTML = `
         <section class="view-panel">
           <div class="section-header">
-            <div class="section-eyebrow">${S.unlockedEyebrow}</div>
+            <div class="section-eyebrow">${isPreviewOnly ? '✦ Mode Pratinjau Pemilik' : S.unlockedEyebrow}</div>
             <h1 class="section-title">${S.unlockedTitle}</h1>
-            <p class="section-subtitle">${S.unlockedDesc}</p>
+            <p class="section-subtitle">${isPreviewOnly ? 'Mila tetap akan melihat halaman countdown sampai 26 Desember 2026 (00:00 WIB). Cek pemutaran video di bawah ini — musik otomatis berhenti saat video diputar.' : S.unlockedDesc}</p>
             <div class="header-mascot-slot">
               ${renderMascot('reunion', 'Selamat ulang tahun, Mila ✦')}
             </div>
           </div>
 
           <div class="glass-card secret-vault-card">
+            ${
+              isPreviewOnly
+                ? `<div class="preview-banner">
+                     <span>🔧 <strong>Mode Cek Video Aktif</strong> — hanya tampil lewat pratinjau pemilik.</span>
+                     <button type="button" class="btn btn-ghost btn-sm" id="exit-preview-btn">Kembali ke Countdown</button>
+                   </div>`
+                : ''
+            }
             <div class="secret-video-frame" id="secret-video-frame">
               <video id="secret-video" controls playsinline preload="metadata" src="${S.videoSrc}"></video>
               <div class="secret-video-fallback" id="secret-video-fallback" style="display:none;">
                 <span style="font-size:2.6rem;" aria-hidden="true">🎬</span>
-                <h3 class="font-display" style="font-size:1.75rem;">Ruang Video Siap Diisi</h3>
-                <p>${S.missingVideoHint}</p>
+                <h3 class="font-display" style="font-size:1.75rem;">Video Belum Bisa Dimuat</h3>
+                <p id="secret-video-error-text">${S.missingVideoHint}</p>
               </div>
             </div>
+            <p class="secret-video-status" id="secret-video-status">Memeriksa file video…</p>
           </div>
           ${footerHTML('secret')}
         </section>
@@ -1246,9 +1276,55 @@ function renderSecret(root) {
 
       const video = root.querySelector('#secret-video');
       const fallback = root.querySelector('#secret-video-fallback');
+      const statusEl = root.querySelector('#secret-video-status');
+      const errorText = root.querySelector('#secret-video-error-text');
+
+      root.querySelector('#exit-preview-btn')?.addEventListener('click', () => {
+        previewUnlocked = false;
+        if (video) {
+          video.pause();
+        }
+        setEffectsPaused(false);
+        draw();
+      });
+
+      video?.addEventListener('loadedmetadata', () => {
+        if (statusEl) {
+          statusEl.textContent = `✓ Video terbaca (${video.videoWidth}×${video.videoHeight} • ${formatVideoTime(video.duration)}) — musik akan berhenti otomatis saat diputar.`;
+        }
+      });
+
+      video?.addEventListener('canplay', () => {
+        if (statusEl && statusEl.textContent.includes('Memeriksa')) {
+          statusEl.textContent = '✓ Video siap diputar.';
+        }
+      });
+
+      video?.addEventListener('play', () => {
+        if (audioPlayer?.isPlaying) {
+          audioPlayer.pause();
+          showToast('♪ Musik latar dijeda selama video diputar.');
+        }
+        // Pause ambient canvas animation while watching video for smoother playback
+        setEffectsPaused(true);
+      });
+
+      video?.addEventListener('pause', () => {
+        setEffectsPaused(false);
+      });
+
+      video?.addEventListener('ended', () => {
+        setEffectsPaused(false);
+      });
+
       video?.addEventListener('error', () => {
+        setEffectsPaused(false);
         if (video) video.style.display = 'none';
         if (fallback) fallback.style.display = 'flex';
+        if (statusEl) statusEl.textContent = '⚠ Gagal memuat video — pastikan file MP4 H.264/AAC sudah ada & ter-push.';
+        if (errorText) {
+          errorText.textContent = `${S.missingVideoHint} Jika file sudah ada tetapi tidak berputar di browser, pastikan formatnya MP4 (codec H.264 + AAC).`;
+        }
       });
       return;
     }
@@ -1262,7 +1338,7 @@ function renderSecret(root) {
         </div>
 
         <div class="glass-card secret-vault-card secret-locked">
-          <div class="secret-lock-badge" aria-hidden="true">🔒</div>
+          <button type="button" class="secret-lock-badge" id="secret-lock-btn" aria-label="Kunci video rahasia">🔒</button>
           <h2 class="font-display" style="font-size:clamp(1.65rem,3vw,2.2rem);margin-bottom:8px;">
             ${S.lockedTitle}
           </h2>
@@ -1281,12 +1357,22 @@ function renderSecret(root) {
             ${renderMascot('wish', 'Ditunggu sampai 26 Des 2026 ya ✦')}
           </div>
           <p style="font-size:0.78rem;color:var(--section-ink-muted);margin-top:14px;">
-            *Video disimpan di <code>${S.videoSrc}</code> dan hanya terbuka tepat saat hari ulang tahunmu.
+            *Video disimpan aman di sini dan hanya terbuka otomatis tepat saat hari ulang tahunmu.
           </p>
         </div>
         ${footerHTML('secret')}
       </section>
     `;
+
+    // Discreet owner preview trigger: tap the lock icon 5x
+    root.querySelector('#secret-lock-btn')?.addEventListener('click', () => {
+      lockTaps++;
+      if (lockTaps >= 5) {
+        previewUnlocked = true;
+        showToast('Mode Pratinjau Pemilik aktif untuk mengecek video.');
+        draw();
+      }
+    });
 
     const tick = () => {
       const diff = targetMs - Date.now();

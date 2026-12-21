@@ -123,8 +123,8 @@ body[data-section="surprise"] .btn-primary {
   background: var(--surface-glass);
   border: 1px solid var(--surface-border);
   box-shadow: var(--shadow-sm);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   transition: background var(--t-base), border-color var(--t-base);
 }
 
@@ -239,8 +239,8 @@ body[data-section="surprise"] .nav-link.is-active {
   background: var(--surface-glass-strong);
   border: 1px solid var(--surface-border);
   box-shadow: var(--shadow-md);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   grid-template-columns: repeat(5, 1fr);
   align-items: center;
   gap: 2px;
@@ -362,8 +362,8 @@ body[data-section="surprise"] .nav-link.is-active {
   background: var(--surface-glass-strong);
   border: 1px solid var(--surface-border);
   box-shadow: var(--shadow-md);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   transition: background var(--t-base), border-color var(--t-base);
 }
 
@@ -533,8 +533,8 @@ body[data-section="surprise"] .player-play-btn {
   background: var(--surface-glass-strong);
   border: 1px solid var(--surface-border);
   box-shadow: var(--shadow-lg);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   overflow: hidden;
   animation: sheetUp 280ms var(--ease-dreamy) both;
 }
