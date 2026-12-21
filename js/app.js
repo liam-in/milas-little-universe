@@ -245,7 +245,6 @@ function navigateTo(viewId, updateHash = true) {
       break;
     case 'wishes':
       renderWishes(root);
-      showToast('♪ Memutar: What If I Call (Merry Christmas, i miss you)');
       break;
     case 'surprise':
       renderSurprise(root);
@@ -1226,6 +1225,7 @@ function renderSecret(root) {
   let lockTaps = 0;
 
   const isUnlocked = () => previewUnlocked || Date.now() >= targetMs;
+  let wasPlayingBeforeVideo = false;
 
   const formatVideoTime = (sec) => {
     if (!Number.isFinite(sec) || sec <= 0) return '0:00';
@@ -1245,7 +1245,7 @@ function renderSecret(root) {
           <div class="section-header">
             <div class="section-eyebrow">${isPreviewOnly ? '✦ Mode Pratinjau Pemilik' : S.unlockedEyebrow}</div>
             <h1 class="section-title">${S.unlockedTitle}</h1>
-            <p class="section-subtitle">${isPreviewOnly ? 'Mila tetap akan melihat halaman countdown sampai 26 Desember 2026 (00:00 WIB). Cek pemutaran video di bawah ini — musik otomatis berhenti saat video diputar.' : S.unlockedDesc}</p>
+            <p class="section-subtitle">${isPreviewOnly ? 'Mila tetap akan melihat halaman countdown sampai 26 Desember 2026 (00:00 WIB).' : S.unlockedDesc}</p>
             <div class="header-mascot-slot">
               ${renderMascot('reunion', 'Selamat ulang tahun, Mila ✦')}
             </div>
@@ -1268,7 +1268,7 @@ function renderSecret(root) {
                 <p id="secret-video-error-text">${S.missingVideoHint}</p>
               </div>
             </div>
-            <p class="secret-video-status" id="secret-video-status">Memeriksa file video…</p>
+            <p class="secret-video-status" id="secret-video-status">${isPreviewOnly ? 'Memeriksa file video…' : ''}</p>
           </div>
           ${footerHTML('secret')}
         </section>
@@ -1290,22 +1290,23 @@ function renderSecret(root) {
 
       video?.addEventListener('loadedmetadata', () => {
         if (statusEl) {
-          statusEl.textContent = `✓ Video terbaca (${video.videoWidth}×${video.videoHeight} • ${formatVideoTime(video.duration)}) — musik akan berhenti otomatis saat diputar.`;
+          statusEl.textContent = isPreviewOnly
+            ? `✓ Video terbaca (${video.videoWidth}×${video.videoHeight} • ${formatVideoTime(video.duration)})`
+            : '';
         }
       });
 
       video?.addEventListener('canplay', () => {
         if (statusEl && statusEl.textContent.includes('Memeriksa')) {
-          statusEl.textContent = '✓ Video siap diputar.';
+          statusEl.textContent = '';
         }
       });
 
       video?.addEventListener('play', () => {
         if (audioPlayer?.isPlaying) {
+          wasPlayingBeforeVideo = true;
           audioPlayer.pause();
-          showToast('♪ Musik latar dijeda selama video diputar.');
         }
-        // Pause ambient canvas animation while watching video for smoother playback
         setEffectsPaused(true);
       });
 
@@ -1315,6 +1316,10 @@ function renderSecret(root) {
 
       video?.addEventListener('ended', () => {
         setEffectsPaused(false);
+        if (wasPlayingBeforeVideo && audioPlayer && !audioPlayer.isPlaying) {
+          wasPlayingBeforeVideo = false;
+          audioPlayer.play();
+        }
       });
 
       video?.addEventListener('error', () => {

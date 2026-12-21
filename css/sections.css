@@ -1739,11 +1739,11 @@
   display: grid;
   place-items: center;
   padding: 20px;
-  background: radial-gradient(circle at 20% 18%, rgba(246, 193, 213, 0.55), transparent 46%),
-              radial-gradient(circle at 82% 80%, rgba(215, 204, 248, 0.62), transparent 50%),
-              linear-gradient(145deg, #fff6f2 0%, #f9e4ef 52%, #e8e1fb 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: radial-gradient(circle at 20% 18%, rgba(226, 162, 192, 0.48), transparent 48%),
+              radial-gradient(circle at 82% 80%, rgba(188, 174, 232, 0.56), transparent 52%),
+              linear-gradient(145deg, #ead7e1 0%, #dfc9dc 52%, #d2cbe8 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   transition: opacity 480ms var(--ease-dreamy), transform 480ms var(--ease-dreamy);
 }
 

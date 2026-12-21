@@ -46,9 +46,9 @@ export const PLAYLISTS = {
       {
         id: 'trk-what-if-i-call',
         title: 'What If I Call (Merry Christmas, i miss you)',
-        artist: 'Wajib di Menu Doa & Puisi',
+        artist: 'Soundtrack Pilihan',
         src: 'assets/audio/what-if-i-call.mp3',
-        note: 'Diputar otomatis saat membuka menu Doa & Puisi.',
+        note: 'Menemani bait-bait doa dan puisi untuk Mila.',
         durationSec: 210
       }
     ]

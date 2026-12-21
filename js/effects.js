@@ -25,6 +25,107 @@ let fxRaf = null;
 let lastShootingSpawn = 0;
 let effectsPaused = false;
 let lastFrameTime = 0;
+let sfxAudioCtx = null;
+
+function ensureSfxCtx() {
+  if (!sfxAudioCtx) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    sfxAudioCtx = new Ctx();
+  }
+  if (sfxAudioCtx.state === 'suspended') {
+    sfxAudioCtx.resume().catch(() => {});
+  }
+  return sfxAudioCtx;
+}
+
+function playRocketWhoosh() {
+  const ctx = ensureSfxCtx();
+  if (!ctx) return;
+  try {
+    const now = ctx.currentTime;
+    const duration = 0.48;
+    const bufferSize = Math.floor(ctx.sampleRate * duration);
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+    }
+
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(520, now);
+    filter.frequency.exponentialRampToValueAtTime(1600, now + duration);
+    filter.Q.value = 2.4;
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.06, now + 0.08);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    noise.start(now);
+    noise.stop(now + duration);
+  } catch {
+    // Ignore audio context restriction errors
+  }
+}
+
+function playFireworkPop() {
+  const ctx = ensureSfxCtx();
+  if (!ctx) return;
+  try {
+    const now = ctx.currentTime;
+    // Soft warm low thump
+    const osc = ctx.createOscillator();
+    const oscGain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(140 + Math.random() * 40, now);
+    osc.frequency.exponentialRampToValueAtTime(38, now + 0.28);
+    oscGain.gain.setValueAtTime(0.14, now);
+    oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+    osc.connect(oscGain);
+    oscGain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.32);
+
+    // Gentle crackle sparkle burst
+    const duration = 0.55;
+    const bufferSize = Math.floor(ctx.sampleRate * duration);
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      const env = Math.pow(1 - i / bufferSize, 2.2);
+      const crackle = Math.random() > 0.88 ? 1 : 0.32;
+      data[i] = (Math.random() * 2 - 1) * env * crackle;
+    }
+
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(1100 + Math.random() * 700, now);
+    filter.Q.value = 0.9;
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.095, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    noise.start(now);
+    noise.stop(now + duration);
+  } catch {
+    // Ignore audio context restriction errors
+  }
+}
 
 const SECTION_PARTICLE_COLORS = {
   welcome: ['#f6c1d5', '#e8c478', '#d7ccf8', '#ffffff'],
@@ -250,6 +351,7 @@ function startFxLoop() {
 }
 
 function spawnRocket() {
+  playRocketWhoosh();
   fireworkRockets.push({
     x: width * (0.16 + Math.random() * 0.68),
     y: height + 10,
@@ -261,6 +363,7 @@ function spawnRocket() {
 }
 
 function explodeFirework(x, y, baseColor) {
+  playFireworkPop();
   const count = 42;
   for (let i = 0; i < count; i++) {
     const angle = (Math.PI * 2 * i) / count + Math.random() * 0.2;
